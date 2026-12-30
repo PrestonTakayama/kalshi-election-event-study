@@ -1,154 +1,478 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalshi Election Event Study</title>
-<style>
-  :root { --ink:#191919; --note:#555; --line:#e6e6e6; --accent:#f47230; --blue:#257de0; --todo:#fff6e5; }
-  * { box-sizing:border-box; }
-  @media (min-width:900px) { html { zoom:1.2; } }
-  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  main { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px) 72px; }
-  h1 { font-size:44px; line-height:1.15; margin:40px 0 12px; }
-  h2 { font-size:30px; line-height:1.15; margin:56px 0 16px; }
-  h3 { font-size:21px; margin:32px 0 8px; }
-  p { margin:0 0 14px; }
-  .byline { color:var(--note); font-size:15px; margin-bottom:28px; }
-  table.facts { margin:26px 0 6px; font-size:16px; border-top:1px solid var(--ink); }
-  table.facts td { padding:9px 10px 9px 0; }
-  table.facts td.when { color:var(--note); white-space:nowrap; width:110px; }
-  table.facts td.num { font-size:17px; padding-right:0; }
-  table.facts tr.sum td { border-bottom:1px solid var(--ink); font-weight:600; }
-  figure { margin:24px 0 36px; }
-  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:6px; }
-  figcaption { color:var(--note); font-size:14.5px; margin-top:8px; }
-  table { border-collapse:collapse; width:100%; font-size:16px; margin:10px 0 18px; }
-  th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:14px; color:var(--note); font-weight:600; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  ul { margin:0 0 14px; padding-left:22px; }
-  li { margin-bottom:6px; }
-  .todo { background:var(--todo); border:1.5px dashed #d99a1c; border-radius:6px; padding:14px 16px; margin:12px 0 18px; font-size:15.5px; }
-  .todo b { display:block; margin-bottom:4px; }
-  footer { margin-top:64px; padding-top:18px; border-top:1px solid var(--line); color:var(--note); font-size:14px; }
-  a { color:var(--blue); }
-  @media (max-width:640px) { h1 { font-size:28px; } table.facts td.when { width:auto; } }
-  nav { display:flex; gap:26px; border-bottom:1px solid var(--ink); margin:26px 0 34px; flex-wrap:wrap; }
-  nav a { color:var(--note); text-decoration:none; padding:14px 0; font-size:17px; font-weight:600; border-bottom:3px solid transparent; margin-bottom:-2px; }
-  nav a.on { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; padding:20px 0; border-bottom:1px solid #c9ccd3; }
-  .top .name { font-size:19px; font-weight:650; }
-  .top a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--blue); border-radius:6px; color:var(--blue); font-weight:600; font-size:15px; text-decoration:none; }
-  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px 56px; align-items:start; }
-  .two figure, .figs figure { margin:0; }
-  .two table { margin-top:0; }
-  .figs { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; align-items:start; margin:20px 0 8px; }
-  .figs figure:first-child { grid-row:span 2; }
-  @media (max-width:900px) { .two, .figs { grid-template-columns:minmax(0,1fr); } .figs figure:first-child { grid-row:auto; } h1 { font-size:32px; } h2 { font-size:24px; } }
-  section { display:none; } section.on { display:block; }
-  h2.first { margin-top:0; }
-  tr.grp td { font-weight:600; padding-top:18px; border-bottom:1px solid var(--ink); }
-  .updated { color:var(--note); font-size:15px; }
+<meta name="description" content="An event study of Kalshi odds and the returns of five Texas data center companies versus two peers around the 2026 governor’s race.">
+<style>:root {
+  color-scheme:light;
+  --ink:#101e32; --copy:#293748; --muted:#596677; --rule:#d4d9df; --soft:#e8ebef;
+  --hot:#dd5320; --rust:#be4117; --blue:#375578; --plot:#45617e; --paper:#fff;
+  --sans:Aptos, Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{width:min(88%,1192px);margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#7a889a}
+a:hover,.signature:hover,button:hover{color:var(--rust);text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;padding:0;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:6%;background:#fff;z-index:9;padding:.5rem}
+.skip:focus{top:0}
+.mast{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97)}
+.mast-inner,.signature,nav,.export,.byline,.byline>*{display:flex;align-items:center}
+.mast-inner{min-height:78px;gap:clamp(18px,2.1vw,36px)}
+.actions{display:flex;align-items:center;gap:clamp(16px,1.6vw,24px)}
+.mast .code-link{font-size:.9rem;font-weight:500;text-decoration:underline}
+.mast a{text-decoration:none;white-space:nowrap}
+.signature{gap:11px;font:600 1.38rem/1.1 var(--sans);}
+nav{align-self:center;gap:8px;margin-left:auto}
+nav a{display:flex;align-items:center;height:36px;padding:0 13px;border-radius:6px;background:#f1f3f6;color:#3c4a5c;font-size:.9rem;font-weight:500}
+nav a:hover{background:#e6eaef;color:var(--ink)}
+nav a[aria-current],nav a[aria-current]:hover{background:var(--ink);color:#fff}
+.export,#switch{display:inline-flex;align-items:center;border:1px solid #b7c0ca;border-radius:5px;line-height:1;font-size:.875rem;font-weight:500}
+.export{min-height:38px;padding:0 14px;gap:4px}
+.export svg{margin-right:5px}
+.export:hover,#switch:hover{border-color:var(--rust)}
+.scripted .page:not(.active){display:none}
+.hero{padding:clamp(34px,3.35vw,52px) 0 clamp(36px,3.4vw,52px)}
+.byline,.selected{font:400 .9rem/1.3 var(--sans);color:var(--muted)}
+.byline{gap:.32em}
+h1,h2,h3,figure,dl,dd,p{margin:0}
+h1{font-family:var(--sans);font-weight:600}
+h2{font-family:var(--sans);font-weight:500}
+h1{font-size:clamp(3rem,4.47vw,3.85rem);line-height:1.055;}
+.lede h1{margin:21px 0 20px;text-wrap:balance}
+.lede p,.intro{font:400 clamp(1.0625rem,1.33vw,1.175rem)/1.57 var(--sans);color:#364455;}
+.lede p{text-wrap:pretty}
+.feature{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(250px,1fr);gap:clamp(28px,3.3vw,50px);border-top:1.5px solid #15243a;padding:32px 0 26px;align-items:stretch}
+.chartcol,.readout,.row>*,.narrow{min-width:0}
+.graph-head,.selected,.fig-note,dl>div,.endline,footer{display:flex;justify-content:space-between;align-items:center}
+.graph-head{gap:10px;align-items:flex-start}
+.graph-head h2{font-size:1.85rem;line-height:1.17}
+.sub,.note,figcaption,.fig-note,.caveat,footer{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.sub{margin-top:5px}
+#switch{min-height:34px;padding:0 11px;gap:7px;color:#405166;border-color:var(--rule);margin-top:3px}
+#switch[aria-expanded=true]{background:#eef2f5}
+.readout{border-left:1px solid var(--rule);padding-left:clamp(26px,3vw,42px);display:flex;flex-direction:column;justify-content:center;font-variant-numeric:tabular-nums}
+.selected{min-height:22px;font-size:.84rem;font-weight:500;color:var(--ink)}
+#reset{font:500 .875rem var(--sans);text-decoration:underline;text-underline-offset:3px}
+#sel-rank{font-size:.95rem;color:var(--muted);margin-top:4px}
+dl{margin-top:16px}
+dl>div{padding:11px 0;border-top:1px solid var(--soft);line-height:1.35}
+dt span{font-size:.86rem;color:var(--muted);margin-left:5px}
+dd{font:500 .98rem var(--sans)}
+.fig-note{font-size:.82rem;margin-top:5px;gap:4px 10px;flex-wrap:wrap}
+.caveat{padding:16px 0 0;border-top:1px solid var(--rule);font-size:.89rem}
+.caveat a{margin-left:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;margin-block:60px;align-items:start}
+.row+.row{padding-top:42px;border-top:1px solid var(--rule)}
+.row h2,.narrow h2{font-size:clamp(2rem,2.8vw,2.45rem);line-height:1.15;margin-bottom:20px}
+.row p:not(.sub),.narrow p:not(.sub,.note,.intro),.narrow li{font-size:1.075rem;line-height:1.72;color:var(--copy);text-wrap:pretty}
+.row p+p,.narrow p+p{margin-top:16px}
+.row figure{border-top:2px solid var(--ink);padding-top:18px}
+h3{font-size:1.21rem;line-height:1.27;font-weight:600}
+figcaption{border-top:1px solid var(--soft);padding-top:12px;margin-top:12px}
+.endline{border-top:1px solid var(--rule);padding:20px 0;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--ink);padding:22px 0 38px;margin-top:48px;gap:20px;font-size:.85rem}
+footer span:first-child{font-weight:600;color:var(--ink)}
+/* Plot text is drawn at the actual browser size, including on a narrow screen. */
+.plot{position:relative;height:240px;touch-action:pan-y;cursor:crosshair;margin-top:12px}
+.mainplot,#history{height:clamp(205px,16.2vw,236px);margin-top:12px}
+.plot.small{height:166px;margin:6px 0 16px}
+.plot>svg{width:100%;height:100%;display:block;overflow:visible}
+.plot text{font:13px var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}
+.plot .annotation{font-size:14px;font-weight:500;fill:var(--rust)}
+.plot .annot2{font-weight:500;fill:var(--ink)}
+.plot .hoverbox{position:absolute;pointer-events:none;background:var(--ink);color:white;font-size:.85rem;padding:9px 13px;line-height:1.6;border-radius:4px;z-index:2;max-width:90%;font-variant-numeric:tabular-nums}
+.hoverbox b{display:block;font-weight:600}
+#history{scrollbar-width:thin;padding:0 8px 0 0;scrollbar-color:#bac4ce #f2f4f6}
+#history table{margin:0}
+#history tbody tr:first-child td{color:var(--rust);font-weight:600}
+#history th{position:sticky;top:0;background:white}
+#history tr:hover{background:#f4f6f9}
+#history td,#history th{font-size:.9rem;padding:7px 3px}
+.narrow{max-width:918px;margin:54px auto 70px}
+.narrow h1{margin-block:18px 26px}
+.narrow h2{margin-top:50px}
+.narrow h3{margin:36px 0 12px;font-size:1.37rem}
+.narrow .intro{font-size:1.18rem}
+.narrow li+li{margin-top:8px}
+.narrow ul{padding-left:1.3em}
+.narrow li::marker{color:var(--blue)}
+.narrow summary{font-weight:600;cursor:pointer;margin:20px 0}
+.narrow .single{margin:38px 0 56px}
+.narrow .single h3{margin-bottom:0;font-size:1.25rem}
+.narrow .single .plot{height:270px}
+.scroll{overflow:auto;margin:22px 0;min-width:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--soft)}
+th{font-size:.89rem;font-weight:500;color:var(--muted);border-top:1px solid var(--ink);border-bottom-color:var(--rule)}
+tr.grp td{font-weight:600;padding-top:24px;background:#fff;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+.num{text-align:right;white-space:nowrap}
+.quotes td:first-child{min-width:190px}
+.quotes td:last-child{font-size:.9rem;min-width:120px;color:var(--muted)}
+.quotes td:nth-child(4){font-weight:600}
+.changes td:last-child:empty,.changes th:last-child:empty{padding:0}
+@media(max-width:1150px){
+ .wrap{width:91%}
+ .mast-inner{gap:17px}
+ nav{gap:21px}
+ .row{gap:6%}
+ h1{font-size:4.55vw}
+}
+@media(min-width:1011px) and (max-width:1220px){
+ .export{display:none}
+}
+@media(max-width:1010px){
+ .mast-inner{min-height:0;flex-wrap:wrap;gap:0;justify-content:space-between}
+ .signature{height:62px}
+ nav{order:3;width:100%;height:42px;justify-content:flex-start;gap:32px}
+ .lede p{font-size:1rem;line-height:1.48}
+ .feature{gap:21px;grid-template-columns:minmax(0,2.2fr) minmax(220px,1fr)}
+ .readout{padding-left:20px;font-size:.925rem}
+ dt span{font-size:.78rem}
+ .row{gap:4.5%;margin-block:46px}
+ .row p:not(.sub){font-size:1rem}
+ .byline{font-size:.75rem}
+ .sub{font-size:.86rem}
+ .narrow h1{font-size:2.85rem}
+}
+@media(max-width:760px){
+ .wrap{width:90%}
+ nav{gap:0;justify-content:space-between}
+ nav a{font-size:.88rem}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:28px 0 20px}
+ .lede h1{font-size:clamp(1.9rem,8.35vw,3.34rem);margin:14px 0 13px}
+ .lede p{max-width:none;line-height:1.5;font-size:1.025rem}
+ .feature,.row{display:block}
+ .feature{padding:23px 0 16px}
+ .graph-head h2{font-size:1.65rem}
+ .mainplot,#history{height:198px}
+ .chartcol .sub{font-size:.84rem;max-width:245px}
+ .fig-note{font-size:.77rem}
+ .readout{border-left:none;border-top:1px solid var(--rule);margin-top:20px;padding:20px 0 4px;display:grid;grid-template-columns:1fr 1.12fr;gap:1px 12px}
+ .selected{font-size:.74rem;flex-wrap:wrap;justify-content:flex-start;column-gap:8px;align-self:end}
+ #sel-rank{font-size:.83rem;line-height:1.35;align-self:start}
+ dl{grid-column:2;grid-row:1/3;margin:0}
+ dl>div{padding:9px 0;font-size:.91rem}
+ dl>div:first-child{border-top:0}
+ dd{font-size:.87rem}
+ dt span{display:none}
+ .caveat{font-size:.85rem}
+ .caveat a{margin-left:0}
+ .row{margin:36px 0}
+ .row+.row{padding-top:30px}
+ .row h2,.narrow h2{font-size:1.89rem;margin-bottom:14px}
+ .row figure{margin-top:26px}
+ .narrow{margin:32px auto 24px}
+ .narrow h1{font-size:2.35rem;margin:15px 0}
+ .narrow h2{margin-top:36px}
+ .narrow .intro,.narrow p:not(.sub,.note,.intro),.narrow li{font-size:1rem}
+ .narrow ul{padding-left:1rem}
+ .narrow .scroll{margin:15px 0}
+ th,td{font-size:.89rem;padding:11px 8px}
+ th.num{white-space:normal}
+ footer{margin-top:28px;flex-wrap:wrap;gap:12px}
+ footer span:nth-child(2){order:3;width:100%}
+}
+@media(max-width:545px){
+ .signature{font-size:1.15rem}
+ .mast .code-link{font-size:.825rem}
+ .export{padding:0 10px;font-size:.81rem;min-height:34px}
+ nav a{font-size:.81rem}
+ .narrow .byline{font-size:.7rem}
+ .readout{grid-template-columns:.93fr 1.07fr}
+ .plot text{font-size:12px}
+ .plot .annotation{font-size:13px}
+ #history td,#history th{font-size:.81rem}
+ .endline{display:grid;font-size:.94rem}
+}
+@media(max-width:470px){
+ nav{justify-content:space-between}
+ nav a[aria-current]:after{bottom:0}
+ .export{display:none}
+ .byline{font-size:.72rem}
+ .graph-head .sub{max-width:215px}
+}
+@media(max-width:364px){
+ .signature{font-size:1.05rem}
+ .mast .code-link{font-size:.79rem}
+ .fig-note span:first-child{display:none}
+ dd,dl>div{font-size:.79rem}
+ .byline{font-size:.66rem}
+}
+nav .brief{display:none}
+@media(max-width:600px){
+ nav a span:first-child{display:none}
+ nav a .brief{display:inline}
+ nav a{font-size:.88rem}
+ .narrow .intro{line-height:1.55}
+}
+@media(max-width:360px){
+ nav a{font-size:.79rem}
+ .selected{font-size:.68rem}
+ #history td,#history th{font-size:.75rem}
+}
+@media screen and (max-width:860px){
+ :is(.quotes,.changes) table,:is(.quotes,.changes) tbody{display:block;min-width:0}
+ :is(.quotes,.changes) table{border-top:1px solid var(--ink)}
+ :is(.quotes,.changes) tr:first-child{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ :is(.quotes,.changes) tr:not(:first-child){display:grid;grid-template-columns:repeat(3,1fr);gap:13px 8px;padding:16px 0;border-bottom:1px solid var(--rule)}
+ .quotes tr.grp:not(:first-child){padding:19px 0 9px;border-bottom:1px solid var(--ink)}
+ .quotes tr.grp td:only-child{border:0;padding:0;font-family:var(--sans);font-size:1.25rem;font-weight:400;color:var(--ink)}
+ :is(.quotes,.changes) td{border:0;text-align:left;padding:0;font-size:.94rem}
+ :is(.quotes,.changes) tr td:first-child{grid-column:1/-1;font-weight:500;min-width:0}
+ :is(.quotes,.changes) tr:not(.grp) td:last-child{grid-column:1/-1;min-width:0;color:var(--muted);font-size:.83rem}
+ :is(.quotes,.changes) td:last-child:empty{display:none}
+ :is(.quotes,.changes) td.num:before{display:block;color:var(--muted);font-weight:400;font-size:.78rem;margin-bottom:2px}
+ .quotes td:nth-child(2):before{content:"Bid"}
+ .quotes td:nth-child(3):before{content:"Ask"}
+ .quotes td:nth-child(4):before{content:"Odds"}
+ .quotes td:nth-child(5):before{content:"Volume"}
+ .quotes td:nth-child(6):before{content:"Open interest"}
+ .changes td:nth-child(2):before{content:"A week ago"}
+ .changes td:nth-child(3):before{content:"Latest"}
+ .changes td:nth-child(4):before{content:"Change"}
+}
+@media screen and (min-width:1011px) and (max-height:800px){
+ .mast-inner{min-height:66px}
+ .hero{padding:27px 0 29px}
+ .feature{padding-top:25px}
+ .mainplot,#history{height:192px}
+}
+@media screen and (max-width:860px){.quotes table{border-top:0}}
+@media print{
+ @page{margin:16mm}
+ .mast{border:none}
+ .wrap{max-width:none;width:auto}
+ nav,.actions,#switch,#reset,footer,.endline,.hoverbox{display:none!important}
+ .scripted .page:not(.active){display:block}
+ .page+.page{break-before:page}
+ h1,.lede h1{font-size:27pt}
+ p,.row p:not(.sub),.narrow p:not(.sub,.note,.intro),.narrow li,td{font-size:11pt}
+ .scroll{overflow:visible}
+ figure,.feature,tr{break-inside:avoid}
+ .row{display:block}
+ h2,h3{break-after:avoid}
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px 21px;margin:16px 0 0;font-size:.875rem}.legend span:before{content:"";display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:7px;background:var(--line)}
+
+/* What-if buttons, stock strip, and one-time bar rise */
+.whatif{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 2px}
+.whatif span{font-size:.86rem;color:var(--muted);margin-right:4px}
+.whatif button{height:34px;padding:0 12px;border-radius:6px;background:#f1f3f6;font-size:.875rem;font-weight:500;color:#3c4a5c}
+.whatif button:hover{background:#e6eaef;color:var(--ink)}
+.whatif button[aria-pressed=true],.whatif button[aria-pressed=true]:hover{background:var(--ink);color:#fff}
+dt b{font-weight:inherit}
+.striplabel{margin-top:26px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:10px 0 26px;font-variant-numeric:tabular-nums}
+.strip>div{padding:15px 16px 16px;border-left:1px solid var(--rule)}
+.strip>div:first-child{border-left:0;padding-left:0}
+.strip small{display:block;font-size:.8rem;color:var(--muted)}
+.strip b{display:block;font-size:1rem;font-weight:600;margin-top:2px}
+.strip em{display:block;font-style:normal;font-size:1.3rem;font-weight:500;margin-top:8px}
+.strip i{display:block;height:3px;margin-top:9px;background:var(--plot);width:var(--w)}
+.strip .tx i{background:var(--hot)}
+.rise rect{transform-box:fill-box;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*5ms)}
+@keyframes rise{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){.rise rect{animation:none}}
+@media(max-width:1150px){nav{gap:8px}}
+@media(max-width:1010px){nav{height:auto;gap:8px;padding:0 0 12px}.strip>div{padding:13px 10px 14px}.strip em{font-size:1.1rem}}
+@media(max-width:760px){
+ .mast{position:static}
+ nav{gap:6px;justify-content:flex-start;flex-wrap:wrap}
+ nav a{height:32px;padding:0 10px}
+ .strip{display:block}
+ .strip>div,.strip>div:first-child{display:grid;grid-template-columns:4.2rem 3.4rem 1fr 4.4rem;align-items:center;gap:8px;border-left:0;border-top:1px solid var(--soft);padding:10px 0}
+ .strip>div:first-child{border-top:0}
+ .strip b,.strip em{margin:0}
+ .strip em{font-size:1rem;text-align:right;order:4}
+ .strip i{margin:0;order:3}
+}
+@media print{.whatif{display:none!important}.mast{position:static}}
+
+/* Visuals on the snapshot, weekly and method tabs */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin:34px 0 56px}
+.pair figure{border-top:2px solid var(--ink);padding-top:16px}
+.narrow .pair h3{margin:0;font-size:1.15rem}
+.pair .plot{height:230px}
+.pair .legend{margin-top:10px}
+.obar{display:block;height:3px;background:var(--plot);width:var(--w);margin:7px 0 0 auto}
+.quotes td:nth-child(4){min-width:120px}
+.changes td:nth-child(3){min-width:120px}
+.track{position:relative;height:14px;margin-top:10px;max-width:440px}
+.track:before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--soft)}
+.track i{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;margin-left:-5px;left:var(--x)}
+.track .was{background:#fff;border:2px solid #8f9dab}
+.track .now{background:var(--ink)}
+.hbar{display:inline-block;vertical-align:middle;height:8px;background:var(--plot);width:calc(var(--w)*1px);margin-right:12px}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:10px 0 44px;border-top:2px solid var(--ink)}
+.timeline div{position:relative;padding:16px 16px 0 0;font-size:.95rem;line-height:1.45;color:var(--copy)}
+.timeline div:before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.timeline div.key:before{background:var(--hot)}
+.timeline b{display:block;font-weight:600;color:var(--ink)}
+.narrow .strip{margin-bottom:40px}
+@media(max-width:760px){
+ .pair{display:block}.pair figure+figure{margin-top:30px}
+ .timeline{display:block;border-top:0;border-left:2px solid var(--ink);margin-left:5px}
+ .timeline div{padding:0 0 16px 18px}.timeline div:before{left:-6px;top:6px}
+ .hbar{width:calc(var(--w)*.55px);margin-right:8px}
+}
 </style>
 </head>
 <body>
-<main>
-
-<div class="top"><div class="name">Preston Takayama</div><a href="https://github.com/PrestonTakayama/kalshi-election-event-study">Code on GitHub</a></div>
-
-<h1>Kalshi Election Event Study</h1>
-<div class="byline"><span class="updated">Odds pulled Dec 26, 2026. Stock prices through Dec 24, 2026.</span></div>
-
-<p>Did Texas data center stocks start falling behind their peers as Gina Hinojosa’s odds of winning the Texas governor’s race rose, or only after she won? Kalshi put her odds at 39% at the November 3 close, and the Texas stocks fell 9.6 percentage points more than their peers on November 4.</p>
-
-<nav>
-  <a href="#election">Election study</a>
-  <a href="#live">Latest snapshot</a>
-  <a href="#changed">What changed</a>
-  <a href="#method">Method and limits</a>
-</nav>
-
-<section id="election">
-<table class="facts">
-  <tr><td class="when">Nov 3, 4pm</td><td>Kalshi odds of a Hinojosa win at the stock close</td><td class="num">39%</td></tr>
-  <tr><td class="when">Nov 4</td><td>Texas group, the day after she won</td><td class="num">&minus;15.0%</td></tr>
-  <tr><td class="when">Nov 4</td><td>Peers, same day</td><td class="num">&minus;5.4%</td></tr>
-  <tr class="sum"><td class="when"></td><td>Gap between the two groups, the largest of any day since late July</td><td class="num">9.6 points</td></tr>
-</table>
-
-<h2>The question</h2>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+ <div class="wrap mast-inner">
+  <a class="signature" href="#election" aria-label="Preston Takayama, Kalshi Election Event Study">
+   Preston Takayama
+  </a>
+  <nav aria-label="Research">
+   <a href="#election" aria-label="Election study"><span>Election study</span><span class="brief">Study</span></a><a href="#live" aria-label="Market snapshot"><span>Market snapshot</span><span class="brief">Snapshot</span></a><a href="#changed" aria-label="Weekly changes"><span>Weekly changes</span><span class="brief">Changes</span></a><a href="#method" aria-label="Method &amp; sources"><span>Method &amp; sources</span><span class="brief">Method</span></a>
+  </nav>
+  <div class="actions">
+   <a class="code-link" href="https://github.com/PrestonTakayama/kalshi-election-event-study">Code on GitHub</a>
+   <a class="export" download="texas-daily-returns.csv" href="data:text/csv;base64,ZGF0ZSx0ZXhhc19wY3QscGVlcnNfcGN0LGdhcF9wcCxxcXFfcGN0LGthbHNoaV9wY3QKMjAyNi0wNy0yOCwtNC43NjAsLTMuNDI0LC0xLjMzNSwtMC45NzIsCjIwMjYtMDctMjksLTEyLjY2OSwtMTMuODE2LDEuMTQ3LC0yLjAzNywKMjAyNi0wNy0zMCwyMy41NzcsMjMuOTA3LC0wLjMzMCwzLjI5NywKMjAyNi0wNy0zMSwtMy42MDUsLTIuMDI0LC0xLjU4MSwwLjY1MCwxOC4wMDAKMjAyNi0wOC0wMyw3LjQxMCw2LjczMCwwLjY4MCwxLjc1NiwxOC4wMDAKMjAyNi0wOC0wNCwtMy4wMTEsMS45NDcsLTQuOTU3LDMuMzk3LDEzLjAwMAoyMDI2LTA4LTA1LC03LjIzNCwtNC40MjgsLTIuODA1LC0wLjkwNSwxMi4wMDAKMjAyNi0wOC0wNiwtMi4zMDIsLTMuMDkwLDAuNzg4LC0wLjM2OSwxNC4wMDAKMjAyNi0wOC0wNywwLjUxMCwxLjQwOSwtMC44OTksMS4xNzMsMTQuNTAwCjIwMjYtMDgtMTAsLTUuNDkxLC02LjQ1OSwwLjk2OCwtMC4yOTksMTIuMDAwCjIwMjYtMDgtMTEsMi40MzMsLTAuNTM0LDIuOTY2LC0wLjMzNiwxNS4wMDAKMjAyNi0wOC0xMiw1Ljk1Myw2LjI1OCwtMC4zMDYsMC43MzEsMTUuMDAwCjIwMjYtMDgtMTMsLTMuMTUxLC00LjA5OSwwLjk0OCwxLjE1NywxNS4wMDAKMjAyNi0wOC0xNCwzLjI0NSwzLjk2OCwtMC43MjMsLTAuMTM3LDE1LjAwMAoyMDI2LTA4LTE3LDEuNzYxLDMuNjcyLC0xLjkxMSwtMC4xNjQsMTQuMDAwCjIwMjYtMDgtMTgsLTcuNTYxLC0xMi4zNzIsNC44MTEsLTEuNjkzLDE0LjAwMAoyMDI2LTA4LTE5LDEuMzQ0LDAuOTMzLDAuNDExLC0wLjE5OSwxMy4wMDAKMjAyNi0wOC0yMCw0LjIyNCwyLjU5MCwxLjYzNCwtMC43MTksMTEuMDAwCjIwMjYtMDgtMjEsLTMuNDg3LC0zLjI1NSwtMC4yMzIsMC4zNTMsMTEuNTAwCjIwMjYtMDgtMjQsLTIuODY5LC0xLjY0MiwtMS4yMjcsLTAuOTk4LDExLjUwMAoyMDI2LTA4LTI1LDYuNDA1LDcuNjQ0LC0xLjIzOSwwLjYyMywxNS4wMDAKMjAyNi0wOC0yNiwtMy4yOTQsLTUuNTY4LDIuMjc1LDAuMDkxLDEyLjUwMAoyMDI2LTA4LTI3LDMuNDM4LDMuMjkzLDAuMTQ1LDEuMzY5LDEzLjAwMAoyMDI2LTA4LTI4LC05LjMxMiwtNy45NTgsLTEuMzU0LC0wLjY0OSwxNS41MDAKMjAyNi0wOC0zMSwyLjI0OSwtMC45NDksMy4xOTgsMC4wNDYsMTcuMDAwCjIwMjYtMDktMDEsLTMuNTA1LC0zLjQ3NCwtMC4wMzEsLTEuMjcyLDE4LjAwMAoyMDI2LTA5LTAyLDQuMjM3LDEuOTI4LDIuMzEwLDAuMjI2LDIwLjAwMAoyMDI2LTA5LTAzLDkuNDUyLDUuODY2LDMuNTg3LDEuMTg5LDIwLjAwMAoyMDI2LTA5LTA0LDEuOTE2LDIuNjc5LC0wLjc2MiwwLjE4MCwxNy4wMDAKMjAyNi0wOS0wOCw0LjYwNiw3LjQyNSwtMi44MTksLTAuMDgzLDE2LjAwMAoyMDI2LTA5LTA5LC00Ljc4OSwtMi4zMzUsLTIuNDU1LC0wLjI4NSwxNy4wMDAKMjAyNi0wOS0xMCwtNC4yMjksLTYuMTQ0LDEuOTE2LC0xLjA2NCwxNy4wMDAKMjAyNi0wOS0xMSwzLjQ2OCwzLjEzMSwwLjMzOCwwLjg3MywxOS4wMDAKMjAyNi0wOS0xNCwtMy42NDIsLTUuMTYzLDEuNTIxLC0wLjc5NywxOS4wMDAKMjAyNi0wOS0xNSwtNS4wMjMsLTQuODIzLC0wLjIwMCwtMC42NTQsMTcuMDAwCjIwMjYtMDktMTYsMy45NTksMy45MDAsMC4wNTksMC4wMjYsMTguMDAwCjIwMjYtMDktMTcsMS44NTksNy4xNjgsLTUuMzA4LDEuNzMxLDI0LjAwMAoyMDI2LTA5LTE4LDcuOTU4LDguODM4LC0wLjg4MCwwLjYzMiwyMy4wMDAKMjAyNi0wOS0yMSwyLjc3NiwwLjg3MywxLjkwNCwyLjc3NSwyNC4wMDAKMjAyNi0wOS0yMiwyLjU4NywxLjYwNCwwLjk4NCwwLjgwOCwyMi41MDAKMjAyNi0wOS0yMywtNC4wNDIsLTMuOTgyLC0wLjA2MCwtMC44MzYsMjguMDAwCjIwMjYtMDktMjQsLTEuMzc1LC0xLjY4NCwwLjMwOSwtMC4wMTUsMjQuNTAwCjIwMjYtMDktMjUsLTMuMzM2LC0yLjc3OSwtMC41NTgsMC40NTksMjIuMDAwCjIwMjYtMDktMjgsLTQuODc3LC01LjkwOCwxLjAzMSwtMS4wNzEsMjEuMDAwCjIwMjYtMDktMjksLTAuODU4LDEuNTE2LC0yLjM3NCwwLjE5MCwyNC4wMDAKMjAyNi0wOS0zMCwtMi40MDgsLTIuNzQ1LDAuMzM2LDAuMjQ5LDI0LjAwMAoyMDI2LTEwLTAxLC0wLjQyMywtMS43MDYsMS4yODIsMC4zMDYsMjIuMDAwCjIwMjYtMTAtMDIsMS4zNzgsNS4xNDEsLTMuNzYzLDEuMDE3LDIwLjAwMAoyMDI2LTEwLTA1LC0xLjQ4NywtMy42ODgsMi4yMDAsMC44ODMsMjguMDAwCjIwMjYtMTAtMDYsLTAuMjI5LDEuNTg1LC0xLjgxNCwwLjQ1OCwyOC4wMDAKMjAyNi0xMC0wNywtNS4yODUsLTUuMDM2LC0wLjI0OSwtMC4yNTQsMjcuMDAwCjIwMjYtMTAtMDgsLTYuNDk4LC0yLjYxOSwtMy44ODAsLTEuMzQwLDI1LjAwMAoyMDI2LTEwLTA5LC0wLjIwNywtMS45NDQsMS43MzcsMC40OTQsMjUuMDAwCjIwMjYtMTAtMTIsLTIuMzIxLC0yLjU0NywwLjIyNiwtMC42OTYsMjAuMDAwCjIwMjYtMTAtMTMsLTIuNDYwLC0zLjA5OCwwLjYzOCwtMC4zMzEsMjEuMDAwCjIwMjYtMTAtMTQsLTExLjAyMywtMTAuMjg3LC0wLjczNiwtMS45NjYsMjMuMDAwCjIwMjYtMTAtMTUsMi4xMTcsMC41NTIsMS41NjUsLTAuMTMwLDI1LjAwMAoyMDI2LTEwLTE2LC0xMC4wNDMsLTEwLjc5NiwwLjc1NCwtMi41MDAsMjUuMDAwCjIwMjYtMTAtMTksMC40NTMsNC40MDYsLTMuOTU0LDEuMjA2LDI1LjAwMAoyMDI2LTEwLTIwLC0wLjg2NywtMC4yMTYsLTAuNjUxLC0wLjEwMiwzMS4wMDAKMjAyNi0xMC0yMSw0LjM5MSw1LjU1MCwtMS4xNTksMS4wNTUsMzQuMDAwCjIwMjYtMTAtMjIsLTguMjMxLC03LjgzOCwtMC4zOTMsLTIuODU5LDM2LjAwMAoyMDI2LTEwLTIzLC0zLjAwMCwtMy43NjMsMC43NjMsLTAuMDEwLDI4LjAwMAoyMDI2LTEwLTI2LDEuNTUxLC0wLjkyMCwyLjQ3MiwxLjEwNywzMy4wMDAKMjAyNi0xMC0yNyw3LjY5MCw2LjMxNywxLjM3NCwxLjI3MSwzNC4wMDAKMjAyNi0xMC0yOCw2LjE0Nyw2LjI1NSwtMC4xMDksMC42MDUsMzYuMDAwCjIwMjYtMTAtMjksLTYuMTg0LC00Ljg3MiwtMS4zMTIsLTEuNDE1LDM3LjAwMAoyMDI2LTEwLTMwLC05LjAzMCwtOS41MjAsMC40OTAsLTMuNDc0LDM4LjAwMAoyMDI2LTExLTAyLC03LjAzNCwtOC42MDMsMS41NjgsLTEuMzYxLDM5LjAwMAoyMDI2LTExLTAzLDE0LjUzMiwxMi44MzgsMS42OTQsMC42MTUsMzkuMDAwCjIwMjYtMTEtMDQsLTE1LjAyOSwtNS40MjQsLTkuNjA1LDAuOTczLDk5LjcwMAo=" aria-label="Download the daily data as CSV" title="Daily group returns, gaps and Kalshi odds">
+   <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download </span>CSV
+   </a>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="content">
+<noscript><p class="note">Open this file in a browser with JavaScript enabled to explore the charts. You can also download the daily figures as a CSV.</p></noscript>
+<section id="election" class="page">
+ <div class="hero">
+  <div class="lede">
+   <div class="byline"><span>Event study,</span> <time datetime="2026-12">December 2026</time></div>
+   <h1>Kalshi Election Event Study</h1>
+   <p>Did Texas data center stocks start falling behind their peers as Gina Hinojosa’s odds of winning the Texas governor’s race rose, or only after she won? Kalshi put her odds at 39% at the November 3 close, and the Texas stocks fell 9.6 percentage points more than their peers on November 4.</p>
+  </div>
+ </div>
+ <div class="feature">
+ <div class="chartcol">
+  <div class="graph-head">
+   <div><h2>Daily return gap</h2><p class="sub" id="gap-sub">Texas group minus peers, in percentage points</p></div>
+   <button type="button" id="switch" aria-controls="history" aria-expanded="false">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M2 8h16M2 12.5h16M8 3v14"/></svg>
+    <span>Table</span>
+   </button>
+  </div>
+  <div class="whatif" role="group" aria-label="Change the stocks in the comparison"><span>Change the stocks</span><button type="button" data-v="base" aria-pressed="true">Original</button><button type="button" data-v="mara" aria-pressed="false">Add MARA</button><button type="button" data-v="nocifr" aria-pressed="false">Drop Cipher</button><button type="button" data-v="wulf" aria-pressed="false">Add TeraWulf to peers</button><button type="button" data-v="riot" aria-pressed="false">Add Riot</button><button type="button" data-v="qqq" aria-pressed="false">vs. Nasdaq-100</button></div>
+  <div class="plot mainplot" id="gap"></div>
+  <div class="scroll" id="history" tabindex="0" role="region" aria-label="Daily gap table" hidden>
+   <table><thead><tr><th>Date</th><th class="num">Texas</th><th class="num">Peers</th><th class="num">Gap</th></tr></thead><tbody><tr><td>Nov 4</td><td class="num">−15.0%</td><td class="num">−5.4%</td><td class="num">−9.6 pts</td></tr><tr><td>Nov 3</td><td class="num">+14.5%</td><td class="num">+12.8%</td><td class="num">+1.7 pts</td></tr><tr><td>Nov 2</td><td class="num">−7.0%</td><td class="num">−8.6%</td><td class="num">+1.6 pts</td></tr><tr><td>Oct 30</td><td class="num">−9.0%</td><td class="num">−9.5%</td><td class="num">+0.5 pts</td></tr><tr><td>Oct 29</td><td class="num">−6.2%</td><td class="num">−4.9%</td><td class="num">−1.3 pts</td></tr><tr><td>Oct 28</td><td class="num">+6.1%</td><td class="num">+6.3%</td><td class="num">−0.1 pts</td></tr><tr><td>Oct 27</td><td class="num">+7.7%</td><td class="num">+6.3%</td><td class="num">+1.4 pts</td></tr><tr><td>Oct 26</td><td class="num">+1.6%</td><td class="num">−0.9%</td><td class="num">+2.5 pts</td></tr><tr><td>Oct 23</td><td class="num">−3.0%</td><td class="num">−3.8%</td><td class="num">+0.8 pts</td></tr><tr><td>Oct 22</td><td class="num">−8.2%</td><td class="num">−7.8%</td><td class="num">−0.4 pts</td></tr><tr><td>Oct 21</td><td class="num">+4.4%</td><td class="num">+5.5%</td><td class="num">−1.2 pts</td></tr><tr><td>Oct 20</td><td class="num">−0.9%</td><td class="num">−0.2%</td><td class="num">−0.7 pts</td></tr><tr><td>Oct 19</td><td class="num">+0.5%</td><td class="num">+4.4%</td><td class="num">−4.0 pts</td></tr><tr><td>Oct 16</td><td class="num">−10.0%</td><td class="num">−10.8%</td><td class="num">+0.8 pts</td></tr><tr><td>Oct 15</td><td class="num">+2.1%</td><td class="num">+0.6%</td><td class="num">+1.6 pts</td></tr><tr><td>Oct 14</td><td class="num">−11.0%</td><td class="num">−10.3%</td><td class="num">−0.7 pts</td></tr><tr><td>Oct 13</td><td class="num">−2.5%</td><td class="num">−3.1%</td><td class="num">+0.6 pts</td></tr><tr><td>Oct 12</td><td class="num">−2.3%</td><td class="num">−2.5%</td><td class="num">+0.2 pts</td></tr><tr><td>Oct 9</td><td class="num">−0.2%</td><td class="num">−1.9%</td><td class="num">+1.7 pts</td></tr><tr><td>Oct 8</td><td class="num">−6.5%</td><td class="num">−2.6%</td><td class="num">−3.9 pts</td></tr><tr><td>Oct 7</td><td class="num">−5.3%</td><td class="num">−5.0%</td><td class="num">−0.2 pts</td></tr><tr><td>Oct 6</td><td class="num">−0.2%</td><td class="num">+1.6%</td><td class="num">−1.8 pts</td></tr><tr><td>Oct 5</td><td class="num">−1.5%</td><td class="num">−3.7%</td><td class="num">+2.2 pts</td></tr><tr><td>Oct 2</td><td class="num">+1.4%</td><td class="num">+5.1%</td><td class="num">−3.8 pts</td></tr><tr><td>Oct 1</td><td class="num">−0.4%</td><td class="num">−1.7%</td><td class="num">+1.3 pts</td></tr><tr><td>Sep 30</td><td class="num">−2.4%</td><td class="num">−2.7%</td><td class="num">+0.3 pts</td></tr><tr><td>Sep 29</td><td class="num">−0.9%</td><td class="num">+1.5%</td><td class="num">−2.4 pts</td></tr><tr><td>Sep 28</td><td class="num">−4.9%</td><td class="num">−5.9%</td><td class="num">+1.0 pts</td></tr><tr><td>Sep 25</td><td class="num">−3.3%</td><td class="num">−2.8%</td><td class="num">−0.6 pts</td></tr><tr><td>Sep 24</td><td class="num">−1.4%</td><td class="num">−1.7%</td><td class="num">+0.3 pts</td></tr><tr><td>Sep 23</td><td class="num">−4.0%</td><td class="num">−4.0%</td><td class="num">−0.1 pts</td></tr><tr><td>Sep 22</td><td class="num">+2.6%</td><td class="num">+1.6%</td><td class="num">+1.0 pts</td></tr><tr><td>Sep 21</td><td class="num">+2.8%</td><td class="num">+0.9%</td><td class="num">+1.9 pts</td></tr><tr><td>Sep 18</td><td class="num">+8.0%</td><td class="num">+8.8%</td><td class="num">−0.9 pts</td></tr><tr><td>Sep 17</td><td class="num">+1.9%</td><td class="num">+7.2%</td><td class="num">−5.3 pts</td></tr><tr><td>Sep 16</td><td class="num">+4.0%</td><td class="num">+3.9%</td><td class="num">+0.1 pts</td></tr><tr><td>Sep 15</td><td class="num">−5.0%</td><td class="num">−4.8%</td><td class="num">−0.2 pts</td></tr><tr><td>Sep 14</td><td class="num">−3.6%</td><td class="num">−5.2%</td><td class="num">+1.5 pts</td></tr><tr><td>Sep 11</td><td class="num">+3.5%</td><td class="num">+3.1%</td><td class="num">+0.3 pts</td></tr><tr><td>Sep 10</td><td class="num">−4.2%</td><td class="num">−6.1%</td><td class="num">+1.9 pts</td></tr><tr><td>Sep 9</td><td class="num">−4.8%</td><td class="num">−2.3%</td><td class="num">−2.5 pts</td></tr><tr><td>Sep 8</td><td class="num">+4.6%</td><td class="num">+7.4%</td><td class="num">−2.8 pts</td></tr><tr><td>Sep 4</td><td class="num">+1.9%</td><td class="num">+2.7%</td><td class="num">−0.8 pts</td></tr><tr><td>Sep 3</td><td class="num">+9.5%</td><td class="num">+5.9%</td><td class="num">+3.6 pts</td></tr><tr><td>Sep 2</td><td class="num">+4.2%</td><td class="num">+1.9%</td><td class="num">+2.3 pts</td></tr><tr><td>Sep 1</td><td class="num">−3.5%</td><td class="num">−3.5%</td><td class="num">−0.0 pts</td></tr><tr><td>Aug 31</td><td class="num">+2.2%</td><td class="num">−0.9%</td><td class="num">+3.2 pts</td></tr><tr><td>Aug 28</td><td class="num">−9.3%</td><td class="num">−8.0%</td><td class="num">−1.4 pts</td></tr><tr><td>Aug 27</td><td class="num">+3.4%</td><td class="num">+3.3%</td><td class="num">+0.1 pts</td></tr><tr><td>Aug 26</td><td class="num">−3.3%</td><td class="num">−5.6%</td><td class="num">+2.3 pts</td></tr><tr><td>Aug 25</td><td class="num">+6.4%</td><td class="num">+7.6%</td><td class="num">−1.2 pts</td></tr><tr><td>Aug 24</td><td class="num">−2.9%</td><td class="num">−1.6%</td><td class="num">−1.2 pts</td></tr><tr><td>Aug 21</td><td class="num">−3.5%</td><td class="num">−3.3%</td><td class="num">−0.2 pts</td></tr><tr><td>Aug 20</td><td class="num">+4.2%</td><td class="num">+2.6%</td><td class="num">+1.6 pts</td></tr><tr><td>Aug 19</td><td class="num">+1.3%</td><td class="num">+0.9%</td><td class="num">+0.4 pts</td></tr><tr><td>Aug 18</td><td class="num">−7.6%</td><td class="num">−12.4%</td><td class="num">+4.8 pts</td></tr><tr><td>Aug 17</td><td class="num">+1.8%</td><td class="num">+3.7%</td><td class="num">−1.9 pts</td></tr><tr><td>Aug 14</td><td class="num">+3.2%</td><td class="num">+4.0%</td><td class="num">−0.7 pts</td></tr><tr><td>Aug 13</td><td class="num">−3.2%</td><td class="num">−4.1%</td><td class="num">+0.9 pts</td></tr><tr><td>Aug 12</td><td class="num">+6.0%</td><td class="num">+6.3%</td><td class="num">−0.3 pts</td></tr><tr><td>Aug 11</td><td class="num">+2.4%</td><td class="num">−0.5%</td><td class="num">+3.0 pts</td></tr><tr><td>Aug 10</td><td class="num">−5.5%</td><td class="num">−6.5%</td><td class="num">+1.0 pts</td></tr><tr><td>Aug 7</td><td class="num">+0.5%</td><td class="num">+1.4%</td><td class="num">−0.9 pts</td></tr><tr><td>Aug 6</td><td class="num">−2.3%</td><td class="num">−3.1%</td><td class="num">+0.8 pts</td></tr><tr><td>Aug 5</td><td class="num">−7.2%</td><td class="num">−4.4%</td><td class="num">−2.8 pts</td></tr><tr><td>Aug 4</td><td class="num">−3.0%</td><td class="num">+1.9%</td><td class="num">−5.0 pts</td></tr><tr><td>Aug 3</td><td class="num">+7.4%</td><td class="num">+6.7%</td><td class="num">+0.7 pts</td></tr><tr><td>Jul 31</td><td class="num">−3.6%</td><td class="num">−2.0%</td><td class="num">−1.6 pts</td></tr><tr><td>Jul 30</td><td class="num">+23.6%</td><td class="num">+23.9%</td><td class="num">−0.3 pts</td></tr><tr><td>Jul 29</td><td class="num">−12.7%</td><td class="num">−13.8%</td><td class="num">+1.1 pts</td></tr><tr><td>Jul 28</td><td class="num">−4.8%</td><td class="num">−3.4%</td><td class="num">−1.3 pts</td></tr></tbody></table>
+  </div>
+  <div class="fig-note"><span>Yahoo Finance</span><span>71 trading days &nbsp;·&nbsp; Jul 28 – Nov 4, 2026</span></div>
+ </div>
+ <aside class="readout" aria-label="Daily returns">
+  <div class="selected"><span id="sel-day">November 4, 2026</span><button id="reset" hidden>Reset</button></div>
+  <p id="sel-rank">Largest gap in 71 trading days</p>
+  <dl>
+   <div><dt>Texas group <span id="lab-tx">5 stocks</span></dt><dd id="sel-tx">−15.0%</dd></div>
+   <div><dt><b id="lab-peer-name">Peers</b> <span id="lab-peer">2 stocks</span></dt><dd id="sel-comp">−5.4%</dd></div>
+   <div><dt>Gap</dt><dd id="sel-gap">−9.6 pts</dd></div>
+   <div id="row-qqq"><dt>Nasdaq-100 <span>QQQ</span></dt><dd id="sel-qqq">+1.0%</dd></div>
+  </dl>
+ </aside>
+</div>
+<p class="sub striplabel">November 4 move, by stock</p>
+<div class="strip" aria-label="November 4 move by stock"><div class="tx"><small>Texas</small><b>CIFR</b><em>−20.0%</em><i style="--w:100%"></i></div><div class="tx"><small>Texas</small><b>GLXY</b><em>−17.0%</em><i style="--w:85%"></i></div><div class="tx"><small>Texas</small><b>CLSK</b><em>−16.6%</em><i style="--w:83%"></i></div><div class="tx"><small>Texas</small><b>IREN</b><em>−11.2%</em><i style="--w:56%"></i></div><div class="tx"><small>Texas</small><b>CORZ</b><em>−10.4%</em><i style="--w:52%"></i></div><div class="pr"><small>Peer</small><b>APLD</b><em>−6.7%</em><i style="--w:34%"></i></div><div class="pr"><small>Peer</small><b>KEEL</b><em>−4.1%</em><i style="--w:20%"></i></div></div>
+<div class="caveat"><span>I chose the groups after the election. Including MARA narrows the gap to 7.8 points, still the largest in 71 trading days.</span> <a href="#method">See the method and limits</a></div>
+<article class="row">
+ <div><h2>The question</h2>
 <p>This project was inspired by a trader I talked to, who suggested comparing prediction market odds with stock prices. I chose the Texas governor’s race because Hinojosa had <a href="https://ginafortexas.com/priority/data-centers/">called for an immediate moratorium on new data centers</a> until the legislature could act. A win could delay projects across the state.</p>
 <p>I compared five companies with large data center projects in Texas to two similar companies whose projects were mostly outside Texas. I wanted to see if investors were pricing in the risk of delays as her odds on Kalshi rose from 18% on July 31 to 39% on November 3.</p>
-
-<h2>What happened</h2>
-
-<figure>
-  <img src="charts/1_odds_vs_stocks.png" alt="Kalshi odds of a Hinojosa win from August to November, and the Texas group's running performance against its peers">
-  <figcaption>Hinojosa's odds on Kalshi, and the Texas group's running return against its peers, July 31 to November 3.</figcaption>
-</figure>
-
-<figure>
-  <img src="charts/2_election_night.png" alt="Kalshi odds by hour on election night">
-  <figcaption>The stock market closed with the odds at 39%. By 9pm Eastern they were at 89%.</figcaption>
-</figure>
-
-<figure>
-  <img src="charts/3_nov4_vs_other_days.png" alt="Daily gap between the Texas group and its peers, with November 4 highlighted">
-  <figcaption>The daily gap between the Texas group and its peers. November 4 is shown against the 70 trading days before it.</figcaption>
-</figure>
-
-<h2>What I found</h2>
+ </div>
+ <figure>
+  <h3>Kalshi on election night</h3><p class="sub">Hinojosa’s odds by hour, November 3 · Eastern time</p>
+  <div class="plot" id="night"></div>
+  <figcaption>The largest jump came between 8 and 9 pm, when the odds rose from 37% to 89%.</figcaption>
+ </figure>
+</article>
+<article class="row">
+ <div><h2>What I found</h2>
 <p>On November 4, the Texas stocks fell 15.0% on average and their peers fell 5.4%, a gap of 9.6 percentage points. That was the largest gap in either direction over the 71 trading days I looked at. The next largest was 5.3 points on September 17.</p>
 <p>On November 3, all 11 stocks rose, and the Texas group beat its peers by 1.7 points. The next day, all five Texas stocks fell more than either peer.</p>
 <p>Before the election, the two groups had similar returns. From July 31 to November 3, the Texas group fell 37.8% and its peers fell 39.9%. Across 58 trading days, I found no clear link between daily changes in Hinojosa’s odds and the gap in returns. The estimated slope was −0.03 with a standard error of 0.09.</p>
+ </div>
+ <figure>
+  <h3>Before the vote</h3><p class="sub">Hinojosa’s odds on Kalshi at the stock close</p>
+  <div class="plot small" id="odds"></div>
+  <p class="sub">Cumulative return gap since July 31, in points</p>
+  <div class="plot small" id="relative"></div>
+  <figcaption>Both series end at the November 3 close, before the result. The lower chart uses equal starting weights on July 31.</figcaption>
+ </figure>
+</article>
+<div class="endline"><a href="#method">What this study can and can’t show</a><a href="#live">See the latest market snapshot</a></div>
 
 </section>
+<section id="live" class="page narrow">
+ <div class="byline"><span>Market snapshot,</span> <span>Dec 26, 2026</span></div>
+ <h1>Texas policy markets</h1>
+ <p class="intro">A pause ordered by the governor and a law passed by the legislature are two different outcomes. The contracts below price them separately.</p>
+ <h2>Odds of a pause or a new law</h2>
+ <div class="scroll quotes" role="region" aria-label="Market prices and trading activity" tabindex="0"><table>
+  <tr><th>Market</th><th class="num">Bid</th><th class="num">Ask</th><th class="num">Odds</th><th class="num">Volume</th><th class="num">Open interest</th><th>Note</th></tr>
+  <tr class="grp"><td colspan="7">Texas, governor's pause</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">55%</td><td class="num">56%</td><td class="num">55.5%<span class="obar" style="--w:55.5%"></span></td><td class="num">6</td><td class="num">6</td><td>Thin, quote only</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">68%</td><td class="num">70%</td><td class="num">69.0%<span class="obar" style="--w:69.0%"></span></td><td class="num">15</td><td class="num">14</td><td>Thin, quote only</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">77%</td><td class="num">78%</td><td class="num">77.5%<span class="obar" style="--w:77.5%"></span></td><td class="num">0</td><td class="num">0</td><td>Thin, quote only</td></tr>
+  <tr class="grp"><td colspan="7">Texas, a law</td></tr>
+<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">9.0%<span class="obar" style="--w:9.0%"></span></td><td class="num">&ndash;</td><td class="num">&ndash;</td><td>Last observation Dec 26</td></tr>
+<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">18.5%<span class="obar" style="--w:18.5%"></span></td><td class="num">&ndash;</td><td class="num">&ndash;</td><td>Last observation Dec 23</td></tr>
 
-<section id="live">
-<h2 class="first">Where the odds are now</h2>
-<p>For the Kalshi rows, the odds shown are the midpoint between the best price to buy and the best price to sell. Where almost nothing has traded, those odds are only a quote, and the row is marked. The Polymarket rows show the last traded price.</p>
-<table>
-  <tr><th>Market</th><th class="num">Buy quote</th><th class="num">Sell quote</th><th class="num">Odds shown</th><th class="num">Contracts traded</th><th class="num">Still held</th><th></th></tr>
-<tr class="grp"><td colspan="7">Texas, governor's pause</td></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">55%</td><td class="num">56%</td><td class="num">55.5%</td><td class="num">6</td><td class="num">6</td><td>Thin, quote only</td></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">68%</td><td class="num">70%</td><td class="num">69.0%</td><td class="num">15</td><td class="num">14</td><td>Thin, quote only</td></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">77%</td><td class="num">78%</td><td class="num">77.5%</td><td class="num">0</td><td class="num">0</td><td>Thin, quote only</td></tr>
-<tr class="grp"><td colspan="7">Texas, a law</td></tr>
-<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">9.0%</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td></td></tr>
-<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">18.5%</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td></td></tr>
-</table>
-<p class="updated">The governor's pause market is on Kalshi and counts an order from the governor. The law market is on Polymarket and only counts a law passed by the legislature. Quotes and trade counts for the Polymarket rows are not pulled.</p>
-<figure><img src="charts/live_odds.png" alt="Odds over time for the markets with enough history to chart">
-</figure>
-
-<h2>What the stocks have done since the election</h2>
-<p>Since the November 4 close, the Texas group is down 17.2% and its peers are down 28.9%. That puts the Texas group 11.7 points ahead.</p>
-<figure><img src="charts/live_stocks.png" alt="Texas group against its peers since the election">
-</figure>
-
+ </table></div>
+ <p class="note">Kalshi odds use the midpoint of the bid and ask. A midpoint can move without a trade. I flag contracts with fewer than 100 traded. For Polymarket, I use the last price in the downloaded history. Quotes and trade counts weren’t collected.</p>
+ <div class="pair">
+ <figure>
+  <h3>Governor's pause, by deadline</h3>
+  <p class="sub">Kalshi quote midpoints on Dec 26. Thinly traded.</p>
+  <div class="plot" id="pause"></div>
+ </figure>
+ <figure>
+  <h3>Odds of a Texas moratorium law</h3>
+  <p class="sub">Polymarket prices by deadline</p>
+  <div class="plot" id="law"></div>
+ </figure>
+ </div>
+ <h2>How the stocks did after November 4</h2>
+ <p>From the November 4 close through December 24, 2026, the Texas group was down 17.2% and the peer group was down 28.9%. That put the Texas group 11.7 points ahead.</p>
+ <p class="sub striplabel">November 4 close to December 24, by stock</p>
+ <div class="strip" aria-label="Move since the November 4 close, by stock"><div class="tx"><small>Texas</small><b>CIFR</b><em>+6.0%</em><i style="--w:15%"></i></div><div class="tx"><small>Texas</small><b>CORZ</b><em>−9.8%</em><i style="--w:24%"></i></div><div class="tx"><small>Texas</small><b>CLSK</b><em>−22.2%</em><i style="--w:56%"></i></div><div class="tx"><small>Texas</small><b>GLXY</b><em>−23.4%</em><i style="--w:59%"></i></div><div class="tx"><small>Texas</small><b>IREN</b><em>−36.7%</em><i style="--w:92%"></i></div><div class="pr"><small>Peer</small><b>APLD</b><em>−29.2%</em><i style="--w:73%"></i></div><div class="pr"><small>Peer</small><b>KEEL</b><em>−28.6%</em><i style="--w:71%"></i></div></div>
+ <figure class="single">
+  <h3>Cumulative return gap</h3><p class="sub">Equal starting weights at the November 4 close, in percentage points</p>
+  <div class="plot" id="after"></div>
+  <figcaption>Yahoo Finance daily closing prices. Positive values mean the Texas group was ahead.</figcaption>
+ </figure>
 </section>
-
-<section id="changed">
-<h2 class="first">Odds, this week against last week</h2>
-<p>A market is marked as a big move when its odds change 10 points or more in a week.</p>
-<table>
-  <tr><th>Market</th><th class="num">A week ago</th><th class="num">Now</th><th class="num">Change</th><th></th></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">new</td><td class="num">55.5%</td><td class="num">new</td><td></td></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">new</td><td class="num">69.0%</td><td class="num">new</td><td></td></tr>
-<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">new</td><td class="num">77.5%</td><td class="num">new</td><td></td></tr>
-<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">10.0%</td><td class="num">9.0%</td><td class="num">&minus;1.0 pts</td><td></td></tr>
-<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">21.5%</td><td class="num">18.5%</td><td class="num">&minus;3.0 pts</td><td></td></tr>
-</table>
-
-<h2>Markets that have closed</h2>
-<table>
-<tr><td>Any state enacts a data center moratorium law before Jul 1, 2027</td><td>Closed Dec 24 at 99%. New York's governor signed a data center moratorium bill late on Dec 23, 2026.</td></tr>
-</table>
-
-<h2>Days the two groups split apart</h2>
-<p>7 of the 35 trading days since the election had a gap larger than 3.9 points, which is twice the usual size before the election.</p>
-<table>
+<section id="changed" class="page narrow">
+ <div class="byline"><span>Weekly changes,</span> <span>Dec 26, 2026</span></div>
+ <h1>What changed this week?</h1>
+ <p class="intro">I compare each contract’s latest price with the last one available at least a week earlier. A change of 10 points or more gets flagged.</p>
+ <div class="scroll changes" role="region" aria-label="Weekly changes" tabindex="0"><table>
+  <tr><th>Market</th><th class="num">A week ago</th><th class="num">Latest</th><th class="num">Change</th><th aria-label="Flag"></th></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">new</td><td class="num">55.5%<span class="obar" style="--w:55.5%"></span></td><td class="num">new</td><td></td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">new</td><td class="num">69.0%<span class="obar" style="--w:69.0%"></span></td><td class="num">new</td><td></td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">new</td><td class="num">77.5%<span class="obar" style="--w:77.5%"></span></td><td class="num">new</td><td></td></tr>
+<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">10.0%</td><td class="num">9.0%<span class="obar" style="--w:9.0%"></span></td><td class="num">&minus;1.0 pts</td><td></td></tr>
+<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">21.5%</td><td class="num">18.5%<span class="obar" style="--w:18.5%"></span></td><td class="num">&minus;3.0 pts</td><td></td></tr>
+</table></div>
+ <p class="note">“New” means the contract has less than a week of history. Dates can differ across markets.</p>
+ <h2>Closed markets</h2>
+ <div class="scroll"><table><tr><td>Any state enacts a data center moratorium law before Jul 1, 2027</td><td>Closed Dec 24 at 99%. New York's governor signed a data center moratorium bill late on Dec 23, 2026.</td></tr>
+</table></div>
+ <h2>Large gaps after November 4</h2>
+ <p>7 of the next 35 trading days had a gap of more than 3.9 points in either direction, twice the standard deviation over the 70 prior sessions. I don’t screen these later dates for company news.</p>
+ <figure class="single">
+  <h3>Daily gap after November 4</h3><p class="sub">Texas group minus peers, in percentage points. The 7 flagged days are in orange.</p>
+  <div class="plot" id="postgap"></div>
+ </figure>
+ <div class="scroll"><table>
   <tr><th>Day</th><th class="num">Texas group</th><th class="num">Peers</th><th class="num">Gap</th></tr>
 <tr><td>Nov 5</td><td class="num">&minus;13.2%</td><td class="num">&minus;18.1%</td><td class="num">+4.9 pts</td></tr>
 <tr><td>Nov 23</td><td class="num">+14.4%</td><td class="num">+18.3%</td><td class="num">&minus;3.9 pts</td></tr>
@@ -157,23 +481,23 @@
 <tr><td>Dec 10</td><td class="num">&minus;4.8%</td><td class="num">&minus;8.9%</td><td class="num">+4.1 pts</td></tr>
 <tr><td>Dec 15</td><td class="num">+0.6%</td><td class="num">+6.4%</td><td class="num">&minus;5.9 pts</td></tr>
 <tr><td>Dec 17</td><td class="num">+10.7%</td><td class="num">+4.8%</td><td class="num">+5.9 pts</td></tr>
-</table>
+</table></div>
 </section>
-
-
-<section id="method">
-<h2 class="first">How I did it</h2>
-<h3>Data</h3>
+<section id="method" class="page narrow">
+ <div class="byline"><span>Method &amp; sources,</span> <span>2026 election</span></div>
+ <h1>How I did it</h1>
+ <div class="timeline" aria-label="Timeline of the study"><div><b>Jul 31</b>Kalshi odds start. Hinojosa at 18%.</div><div class="key"><b>Nov 3</b>Election day. Odds at 39% at the stock close.</div><div class="key"><b>Nov 4</b>Texas group down 15.0%, peers down 5.4%.</div><div><b>Dec 17</b>Stock groups chosen.</div><div><b>Dec 24</b>Last day of stock prices.</div></div>
+ <div class="method-body"><h3>Data</h3>
 <ul>
-  <li>Kalshi hourly prices for the Texas governor market, July 31 to November 4, 2026.</li>
-  <li>Daily closing prices for each stock from Yahoo Finance.</li>
-  <li>Odds are read at 4pm Eastern each day, so they line up with the stock close.</li>
+  <li>I used Kalshi’s contract on a Democratic win in the Texas governor race (GOVPARTYTX-26-D) as Hinojosa’s odds, from Jul 31 to Nov 4, 2026.</li>
+  <li>I pulled daily closing prices from Yahoo Finance in December.</li>
+  <li>For each day, I used the Kalshi price from the hour ending at 4 pm Eastern, when the stock market closes. If nobody traded in that hour, I used the midpoint of the best buy and sell prices, or the last price before it. The Nov 3 closing trade was 39¢, with a 38¢ bid and 39¢ ask.</li>
 </ul>
 
 <h3>The two groups</h3>
-<p>The gap is the average daily move of the Texas group minus the average daily move of its peers. A group's move over a longer stretch is the average of each stock's own move over that stretch.</p>
-<p>The groups were set on December 17, 2026, after the election result was known. The rule for leaving a stock out was written down before the November 4 numbers were run.</p>
-<table>
+<p>The gap is the average daily move of the Texas group minus the average daily move of the peers. A group's move over a longer stretch is the average of each stock's own move over that stretch.</p>
+<p>I picked the stocks on December 17, after the election.</p>
+<div class="scroll" tabindex="0"><table>
   <tr><th>Group</th><th>Company</th><th class="num">Nov 4 move</th></tr>
   <tr><td>Texas</td><td>Cipher Digital (CIFR)</td><td class="num">&minus;20.0%</td></tr>
   <tr><td>Texas</td><td>Galaxy Digital (GLXY)</td><td class="num">&minus;17.0%</td></tr>
@@ -182,55 +506,1170 @@
   <tr><td>Texas</td><td>Core Scientific (CORZ)</td><td class="num">&minus;10.4%</td></tr>
   <tr><td>Peer</td><td>Applied Digital (APLD)</td><td class="num">&minus;6.7%</td></tr>
   <tr><td>Peer</td><td>Keel Infrastructure (KEEL)</td><td class="num">&minus;4.1%</td></tr>
-</table>
+</table></div>
 
+<p>The five companies in the Texas group and the two peers make up the main comparison. I also pulled prices for RIOT, HUT, WULF and MARA, bringing the total to 11 stocks.</p>
 <h3>Stocks left out, and why</h3>
-<p>The rule was set before running the numbers. A stock is out if the company released earnings or a major announcement between the November 3 close and the November 4 close.</p>
-<table>
+<p>I excluded companies that announced earnings or other major news between the two closes. I considered MARA separately because of the land purchase.</p>
+<div class="scroll" tabindex="0"><table>
   <tr><th>Company</th><th>Reason</th><th class="num">Nov 4 move</th></tr>
-  <tr><td>Riot Platforms (RIOT)</td><td>Reported earnings and a $28 billion lease at 7:30am on Nov 4</td><td class="num">+9.6%</td></tr>
-  <tr><td>Hut 8 (HUT)</td><td>Reported earnings at 6:30am on Nov 4</td><td class="num">&minus;23.2%</td></tr>
-  <tr><td>TeraWulf (WULF)</td><td>Announced a Google credit backstop at 8:15am on Nov 4</td><td class="num">&minus;6.6%</td></tr>
-  <tr><td>MARA Holdings (MARA)</td><td>Most of the land for its Texas project was still under contract</td><td class="num">&minus;4.1%</td></tr>
-  <tr><td>WhiteFiber (WYFI)</td><td>Considered as a peer. Press release at 4:30pm on Nov 3</td><td class="num">not pulled</td></tr>
-</table>
+  <tr><td><a href="https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d1.htm">Riot Platforms (RIOT)</a></td><td>Reported earnings and a $28 billion lease on Nov 4</td><td class="num">+9.6%</td></tr>
+  <tr><td><a href="https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm">Hut 8 (HUT)</a></td><td>Reported earnings on Nov 4</td><td class="num">&minus;23.2%</td></tr>
+  <tr><td><a href="https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulfhawesvillecsaandepcmpr.htm">TeraWulf (WULF)</a></td><td>Announced a Google credit backstop on Nov 4</td><td class="num">&minus;6.6%</td></tr>
+  <tr><td><a href="https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000022/mara-20260630.htm">MARA Holdings (MARA)</a></td><td>MARA bought the project company on July 2, but the main site was still under contract.</td><td class="num">&minus;4.1%</td></tr>
+<tr><td><a href="https://whitefiber.investorroom.com/2026-11-03-WhiteFiber-Completes-Acquisition-of-Two-North-Carolina-Data-Center-Development-Sites-and-Provides-NC-1-Update">WhiteFiber (WYFI)</a></td><td>Considered for the peers. Press release on Nov 3</td><td class="num">not pulled</td></tr>
+</table></div>
 
-<h3>Checks</h3>
-<p>The November 4 gap under different choices of stocks.</p>
-<table>
+<p>With MARA included, the six Texas stocks fell 13.2% on average, compared with 5.4% for the same peers. The 7.8-point gap still ranked first in 71 trading days.</p>
+<h3>How the stock choices affect the result</h3>
+<p>Each row changes one part of the original comparison. All figures use closing prices.</p>
+<div class="scroll" tabindex="0"><table>
   <tr><th>Version</th><th class="num">Texas group behind by</th></tr>
-  <tr><td>As published</td><td class="num">9.6 points</td></tr>
-  <tr><td>TeraWulf added to the peers</td><td class="num">9.2 points</td></tr>
-  <tr><td>Cipher removed from the Texas group</td><td class="num">8.4 points</td></tr>
-  <tr><td>MARA added to the Texas group</td><td class="num">7.8 points</td></tr>
-  <tr><td>Riot added to the Texas group</td><td class="num">5.5 points</td></tr>
-  <tr><td>Texas group against the Nasdaq 100 fund (QQQ)</td><td class="num">16.0 points</td></tr>
-</table>
+  <tr><td>Original five Texas stocks</td><td class="num"><span class="hbar" style="--w:115"></span>9.6 points</td></tr>
+  <tr><td>TeraWulf added to the peers</td><td class="num"><span class="hbar" style="--w:110"></span>9.2 points</td></tr>
+  <tr><td>Cipher removed from the Texas group</td><td class="num"><span class="hbar" style="--w:101"></span>8.4 points</td></tr>
+  <tr><td>MARA added to the Texas group (six stocks)</td><td class="num"><span class="hbar" style="--w:94"></span>7.8 points</td></tr>
+  <tr><td>Riot added to the Texas group</td><td class="num"><span class="hbar" style="--w:66"></span>5.5 points</td></tr>
+  <tr><td>Texas group against the Nasdaq 100 fund (QQQ)</td><td class="num"><span class="hbar" style="--w:192"></span>16.0 points</td></tr>
+</table></div>
 <ul>
-  <li>Against its peers, November 4 is the largest gap in either direction. Against QQQ it is the largest drop, but July 30 was a larger move the other way, with the Texas group 20.3 points ahead.</li>
-  <li>Before the election, daily changes in the odds showed no clear link to the gap. Across 58 days, with each company's own earnings days removed, the estimate was &minus;0.03 points for each point of odds, with a standard error of 0.09.</li>
+  <li>Against the peers, Nov 4 is the largest gap in either direction. Against QQQ it is the largest drop, but Jul 30 was a larger move the other way, with the Texas group 20.3 points ahead.</li>
+  <li>Removing each of the seven stocks one at a time left a Nov 4 gap of 8.3 to 10.9 points. The gap ranked first on six of those seven runs and second when KEEL was omitted.</li>
 </ul>
 
-<h2>What this doesn't show</h2>
+<h3>Before the election</h3>
+<p>I compared how much her odds moved each day with how the Texas group did against its peers on the same day. There were 66 changes from Aug 3 through Nov 3. I left out eight days when one of the seven companies had just reported earnings, so company news wouldn’t get mixed in with the election.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>Daily observations</th><th class="num">Slope</th><th class="num">Standard error</th></tr>
+<tr><td>58, excluding earnings days</td><td class="num">−0.027</td><td class="num">0.093</td></tr>
+<tr><td>All 66 days</td><td class="num">+0.057</td><td class="num">0.093</td></tr>
+<tr><td>58, using only bid-ask midpoints</td><td class="num">−0.011</td><td class="num">0.098</td></tr>
+</table></div>
+<p>When her odds rose by one point, the Texas group did about 0.03 points worse than its peers on the same day. An effect of 0.03 is too small to tell apart from zero with only 58 days. I found no clear link between her odds and the gap. The test only compares moves on the same day and can’t tell which market moved first.</p>
+<h2>What this doesn’t show</h2>
 <p>I picked the stocks on December 17, after the election. I excluded companies that reported earnings or made major announcements between the November 3 and November 4 closes.</p>
 <p>I left MARA out because most of the land for its Texas project was still under contract. Adding MARA to the Texas group narrowed the gap to 7.8 points. When I left out one of the original seven stocks at a time, the gap ranged from 8.3 to 10.9 points.</p>
 <p>With one election and five stocks against two, I can’t say how much of the gap came from the election. The November 4 drop doesn’t prove investors got the odds wrong, either. Even if 39% was a fair estimate, investors still had reason to react when the less likely outcome happened.</p>
 <p>From the November 4 close through December 24, the Texas group beat its peers by 11.7 points. Without Cipher, that lead was 5.9 points. I don’t know why the gap reversed.</p>
 <p>Her odds moved by one percentage point or less on 30 of the 58 days I tested, so I can’t rule out a small link before the election.</p>
 
+<h2>Sources</h2>
+<p>Hinojosa laid out her position on new data centers on her <a href="https://ginafortexas.com/priority/data-centers/">campaign page</a>.</p>
+<details open><summary>Company disclosures and filings</summary><ul><li><a href="https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-provides-third-quarter-2026-business-update">CIFR</a> &nbsp; Conditional grid classifications for Colchis and other Texas projects.</li><li><a href="https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results">GLXY</a> &nbsp; Helios in Texas had capacity under construction. Galaxy also has a digital assets business.</li><li><a href="https://www.sec.gov/Archives/edgar/data/1878848/000114036126039453/ny20078226x3_ars.pdf">IREN</a> &nbsp; Childress and the two Sweetwater sites in Texas.</li><li><a href="https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001839341-26-000023/core-20260910.htm">CORZ</a> &nbsp; Existing load in Denton and conditional expansion capacity in Pecos faced different grid approval requirements.</li><li><a href="https://investors.cleanspark.com/news/news-details/2026/CleanSpark-Releases-August-2026-Operational-Update/default.aspx">CLSK</a> &nbsp; Two Texas sites had conditional grid classifications.</li><li><a href="https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000057/apldq127earningsrelease.htm">APLD</a> &nbsp; The Polaris Forge campuses were concentrated in North Dakota.</li><li><a href="https://ir.keelinfra.com/news-releases/news-release-details/keel-infrastructure-schedules-second-quarter-2026-conference">KEEL</a> &nbsp; Keel highlighted Pennsylvania, Washington and Québec.</li><li><a href="https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/exhibit101_q3x2026.htm">MARA</a> &nbsp; The purchase agreement lists about 1,177 acres under contract and 30 acres already owned.</li></ul></details></div>
 </section>
-
 </main>
+<footer class="wrap"><span>Preston Takayama</span><span>Odds pulled Dec 26, 2026. Stock prices through Dec 24, 2026.</span><a href="#content" id="top">Back to top</a></footer>
 <script>
-  function show() {
-    var id = (location.hash || "#election").slice(1);
-    if (!document.getElementById(id)) id = "election";
-    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("on", s.id === id); });
-    document.querySelectorAll("nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
-    window.scrollTo(0, 0);
+(() => {
+  // ===== CHART DATA =====
+  // The election study rows are fixed. They match data/daily_table.csv and data/stocks_close.csv.
+  // Dates use YYYY-MM-DD.
+  const data = {
+    // Daily return gap. Each row holds the date, Texas %, peers %, gap in points and QQQ %.
+    days: [
+      ["2026-07-28", -4.76, -3.424, -1.335, -0.972],
+      ["2026-07-29", -12.669, -13.816, 1.147, -2.037],
+      ["2026-07-30", 23.577, 23.907, -0.33, 3.297],
+      ["2026-07-31", -3.605, -2.024, -1.581, 0.65],
+      ["2026-08-03", 7.41, 6.73, 0.68, 1.756],
+      ["2026-08-04", -3.011, 1.947, -4.957, 3.397],
+      ["2026-08-05", -7.234, -4.428, -2.805, -0.905],
+      ["2026-08-06", -2.302, -3.09, 0.788, -0.369],
+      ["2026-08-07", 0.51, 1.409, -0.899, 1.173],
+      ["2026-08-10", -5.491, -6.459, 0.968, -0.299],
+      ["2026-08-11", 2.433, -0.534, 2.966, -0.336],
+      ["2026-08-12", 5.953, 6.258, -0.306, 0.731],
+      ["2026-08-13", -3.151, -4.099, 0.948, 1.157],
+      ["2026-08-14", 3.245, 3.968, -0.723, -0.137],
+      ["2026-08-17", 1.761, 3.672, -1.911, -0.164],
+      ["2026-08-18", -7.561, -12.372, 4.811, -1.693],
+      ["2026-08-19", 1.344, 0.933, 0.411, -0.199],
+      ["2026-08-20", 4.224, 2.59, 1.634, -0.719],
+      ["2026-08-21", -3.487, -3.255, -0.232, 0.353],
+      ["2026-08-24", -2.869, -1.642, -1.227, -0.998],
+      ["2026-08-25", 6.405, 7.644, -1.239, 0.623],
+      ["2026-08-26", -3.294, -5.568, 2.275, 0.091],
+      ["2026-08-27", 3.438, 3.293, 0.145, 1.369],
+      ["2026-08-28", -9.312, -7.958, -1.354, -0.649],
+      ["2026-08-31", 2.249, -0.949, 3.198, 0.046],
+      ["2026-09-01", -3.505, -3.474, -0.031, -1.272],
+      ["2026-09-02", 4.237, 1.928, 2.31, 0.226],
+      ["2026-09-03", 9.452, 5.866, 3.587, 1.189],
+      ["2026-09-04", 1.916, 2.679, -0.762, 0.18],
+      ["2026-09-08", 4.606, 7.425, -2.819, -0.083],
+      ["2026-09-09", -4.789, -2.335, -2.455, -0.285],
+      ["2026-09-10", -4.229, -6.144, 1.916, -1.064],
+      ["2026-09-11", 3.468, 3.131, 0.338, 0.873],
+      ["2026-09-14", -3.642, -5.163, 1.521, -0.797],
+      ["2026-09-15", -5.023, -4.823, -0.2, -0.654],
+      ["2026-09-16", 3.959, 3.9, 0.059, 0.026],
+      ["2026-09-17", 1.859, 7.168, -5.308, 1.731],
+      ["2026-09-18", 7.958, 8.838, -0.88, 0.632],
+      ["2026-09-21", 2.776, 0.873, 1.904, 2.775],
+      ["2026-09-22", 2.587, 1.604, 0.984, 0.808],
+      ["2026-09-23", -4.042, -3.982, -0.06, -0.836],
+      ["2026-09-24", -1.375, -1.684, 0.309, -0.015],
+      ["2026-09-25", -3.336, -2.779, -0.558, 0.459],
+      ["2026-09-28", -4.877, -5.908, 1.031, -1.071],
+      ["2026-09-29", -0.858, 1.516, -2.374, 0.19],
+      ["2026-09-30", -2.408, -2.745, 0.336, 0.249],
+      ["2026-10-01", -0.423, -1.706, 1.282, 0.306],
+      ["2026-10-02", 1.378, 5.141, -3.763, 1.017],
+      ["2026-10-05", -1.487, -3.688, 2.2, 0.883],
+      ["2026-10-06", -0.229, 1.585, -1.814, 0.458],
+      ["2026-10-07", -5.285, -5.036, -0.249, -0.254],
+      ["2026-10-08", -6.498, -2.619, -3.88, -1.34],
+      ["2026-10-09", -0.207, -1.944, 1.737, 0.494],
+      ["2026-10-12", -2.321, -2.547, 0.226, -0.696],
+      ["2026-10-13", -2.46, -3.098, 0.638, -0.331],
+      ["2026-10-14", -11.023, -10.287, -0.736, -1.966],
+      ["2026-10-15", 2.117, 0.552, 1.565, -0.13],
+      ["2026-10-16", -10.043, -10.796, 0.754, -2.5],
+      ["2026-10-19", 0.453, 4.406, -3.954, 1.206],
+      ["2026-10-20", -0.867, -0.216, -0.651, -0.102],
+      ["2026-10-21", 4.391, 5.55, -1.159, 1.055],
+      ["2026-10-22", -8.231, -7.838, -0.393, -2.859],
+      ["2026-10-23", -3.0, -3.763, 0.763, -0.01],
+      ["2026-10-26", 1.551, -0.92, 2.472, 1.107],
+      ["2026-10-27", 7.69, 6.317, 1.374, 1.271],
+      ["2026-10-28", 6.147, 6.255, -0.109, 0.605],
+      ["2026-10-29", -6.184, -4.872, -1.312, -1.415],
+      ["2026-10-30", -9.03, -9.52, 0.49, -3.474],
+      ["2026-11-02", -7.034, -8.603, 1.568, -1.361],
+      ["2026-11-03", 14.532, 12.838, 1.694, 0.615],
+      ["2026-11-04", -15.029, -5.424, -9.605, 0.973]
+    ],
+
+    // Election night. Each row holds the hour in Eastern time and Kalshi odds in percent.
+    night: [
+      [8, 38.0],
+      [9, 35.0],
+      [10, 35.0],
+      [11, 33.0],
+      [12, 34.0],
+      [13, 34.0],
+      [14, 35.0],
+      [15, 39.0],
+      [16, 39.0],
+      [17, 37.0],
+      [18, 34.0],
+      [19, 45.0],
+      [20, 37.0],
+      [21, 89.0],
+      [22, 97.0],
+      [23, 99.1],
+      [24, 99.7]
+    ],
+
+    // Before the vote. Each row holds the date and Kalshi odds at the close in percent.
+    odds: [
+      ["2026-07-31", 18.0],
+      ["2026-08-03", 18.0],
+      ["2026-08-04", 13.0],
+      ["2026-08-05", 12.0],
+      ["2026-08-06", 14.0],
+      ["2026-08-07", 14.5],
+      ["2026-08-10", 12.0],
+      ["2026-08-11", 15.0],
+      ["2026-08-12", 15.0],
+      ["2026-08-13", 15.0],
+      ["2026-08-14", 15.0],
+      ["2026-08-17", 14.0],
+      ["2026-08-18", 14.0],
+      ["2026-08-19", 13.0],
+      ["2026-08-20", 11.0],
+      ["2026-08-21", 11.5],
+      ["2026-08-24", 11.5],
+      ["2026-08-25", 15.0],
+      ["2026-08-26", 12.5],
+      ["2026-08-27", 13.0],
+      ["2026-08-28", 15.5],
+      ["2026-08-31", 17.0],
+      ["2026-09-01", 18.0],
+      ["2026-09-02", 20.0],
+      ["2026-09-03", 20.0],
+      ["2026-09-04", 17.0],
+      ["2026-09-08", 16.0],
+      ["2026-09-09", 17.0],
+      ["2026-09-10", 17.0],
+      ["2026-09-11", 19.0],
+      ["2026-09-14", 19.0],
+      ["2026-09-15", 17.0],
+      ["2026-09-16", 18.0],
+      ["2026-09-17", 24.0],
+      ["2026-09-18", 23.0],
+      ["2026-09-21", 24.0],
+      ["2026-09-22", 22.5],
+      ["2026-09-23", 28.0],
+      ["2026-09-24", 24.5],
+      ["2026-09-25", 22.0],
+      ["2026-09-28", 21.0],
+      ["2026-09-29", 24.0],
+      ["2026-09-30", 24.0],
+      ["2026-10-01", 22.0],
+      ["2026-10-02", 20.0],
+      ["2026-10-05", 28.0],
+      ["2026-10-06", 28.0],
+      ["2026-10-07", 27.0],
+      ["2026-10-08", 25.0],
+      ["2026-10-09", 25.0],
+      ["2026-10-12", 20.0],
+      ["2026-10-13", 21.0],
+      ["2026-10-14", 23.0],
+      ["2026-10-15", 25.0],
+      ["2026-10-16", 25.0],
+      ["2026-10-19", 25.0],
+      ["2026-10-20", 31.0],
+      ["2026-10-21", 34.0],
+      ["2026-10-22", 36.0],
+      ["2026-10-23", 28.0],
+      ["2026-10-26", 33.0],
+      ["2026-10-27", 34.0],
+      ["2026-10-28", 36.0],
+      ["2026-10-29", 37.0],
+      ["2026-10-30", 38.0],
+      ["2026-11-02", 39.0],
+      ["2026-11-03", 39.0]
+    ],
+
+    // Before the vote. Each row holds the date and cumulative gap in points.
+    relative: [
+      ["2026-07-31", 0.0],
+      ["2026-08-03", 0.68023],
+      ["2026-08-04", -4.69439],
+      ["2026-08-05", -7.33821],
+      ["2026-08-06", -6.41178],
+      ["2026-08-07", -7.04705],
+      ["2026-08-10", -5.99071],
+      ["2026-08-11", -3.63013],
+      ["2026-08-12", -3.78705],
+      ["2026-08-13", -2.58567],
+      ["2026-08-14", -3.54669],
+      ["2026-08-17", -5.14804],
+      ["2026-08-18", 0.09738],
+      ["2026-08-19", 0.93449],
+      ["2026-08-20", 2.23655],
+      ["2026-08-21", 2.50968],
+      ["2026-08-24", 1.13209],
+      ["2026-08-25", 0.2169],
+      ["2026-08-26", 2.47124],
+      ["2026-08-27", 2.66088],
+      ["2026-08-28", 1.02579],
+      ["2026-08-31", 4.04254],
+      ["2026-09-01", 3.98711],
+      ["2026-09-02", 6.07959],
+      ["2026-09-03", 9.49963],
+      ["2026-09-04", 9.11525],
+      ["2026-09-08", 6.8565],
+      ["2026-09-09", 4.2366],
+      ["2026-09-10", 5.95571],
+      ["2026-09-11", 6.14055],
+      ["2026-09-14", 7.779],
+      ["2026-09-15", 7.1008],
+      ["2026-09-16", 6.88339],
+      ["2026-09-17", 2.34481],
+      ["2026-09-18", 1.86681],
+      ["2026-09-21", 3.87638],
+      ["2026-09-22", 5.13205],
+      ["2026-09-23", 4.8403],
+      ["2026-09-24", 4.98033],
+      ["2026-09-25", 4.17853],
+      ["2026-09-28", 4.98447],
+      ["2026-09-29", 2.85948],
+      ["2026-09-30", 3.2445],
+      ["2026-10-01", 4.40972],
+      ["2026-10-02", 1.19727],
+      ["2026-10-05", 3.0545],
+      ["2026-10-06", 1.4121],
+      ["2026-10-07", 1.17099],
+      ["2026-10-08", -2.30965],
+      ["2026-10-09", -0.91929],
+      ["2026-10-12", -0.65056],
+      ["2026-10-13", 0.37361],
+      ["2026-10-14", -0.18629],
+      ["2026-10-15", 0.83885],
+      ["2026-10-16", 1.25689],
+      ["2026-10-19", -1.26837],
+      ["2026-10-20", -1.76715],
+      ["2026-10-21", -2.62493],
+      ["2026-10-22", -2.59853],
+      ["2026-10-23", -1.92246],
+      ["2026-10-26", -0.01467],
+      ["2026-10-27", 0.58638],
+      ["2026-10-28", 0.91779],
+      ["2026-10-29", 0.10416],
+      ["2026-10-30", 0.25166],
+      ["2026-11-02", 1.053],
+      ["2026-11-03", 2.08778]
+    ],
+
+    // The rows from here to the next comment are written by build.py on every refresh.
+    // After the election. Each row holds the date and cumulative gap in points.
+    after: [
+      ["2026-11-04", 0.0],
+      ["2026-11-05", 4.87159],
+      ["2026-11-06", 4.84745],
+      ["2026-11-09", 4.7136],
+      ["2026-11-10", 2.68525],
+      ["2026-11-11", 3.90023],
+      ["2026-11-12", 6.88271],
+      ["2026-11-13", 8.39177],
+      ["2026-11-16", 8.53073],
+      ["2026-11-17", 7.75979],
+      ["2026-11-18", 7.97033],
+      ["2026-11-19", 6.17079],
+      ["2026-11-20", 8.49034],
+      ["2026-11-23", 6.47193],
+      ["2026-11-24", 6.41098],
+      ["2026-11-25", 7.68307],
+      ["2026-11-27", 7.02911],
+      ["2026-11-30", 6.50766],
+      ["2026-12-01", 3.21332],
+      ["2026-12-02", 2.40031],
+      ["2026-12-03", 4.39856],
+      ["2026-12-04", 5.49187],
+      ["2026-12-07", 7.01562],
+      ["2026-12-08", 7.50116],
+      ["2026-12-09", 12.74588],
+      ["2026-12-10", 15.40378],
+      ["2026-12-11", 13.11028],
+      ["2026-12-14", 12.24669],
+      ["2026-12-15", 8.80444],
+      ["2026-12-16", 8.44704],
+      ["2026-12-17", 13.14895],
+      ["2026-12-18", 14.55891],
+      ["2026-12-21", 14.78082],
+      ["2026-12-22", 11.46062],
+      ["2026-12-23", 10.01403],
+      ["2026-12-24", 11.66123]
+    ],
+
+    // Texas law contracts by deadline. Each row holds the date and odds in percent.
+    law: [
+      {name: "law by Jun 30", data: [
+        ["2026-11-01", 14.5],
+        ["2026-11-02", 14.5],
+        ["2026-11-03", 13.5],
+        ["2026-11-04", 17.5],
+        ["2026-11-05", 17.5],
+        ["2026-11-06", 17.5],
+        ["2026-11-07", 17.5],
+        ["2026-11-08", 17.5],
+        ["2026-11-09", 17.5],
+        ["2026-11-10", 17.5],
+        ["2026-11-11", 18.0],
+        ["2026-11-12", 17.5],
+        ["2026-11-13", 17.5],
+        ["2026-11-14", 17.5],
+        ["2026-11-15", 17.5],
+        ["2026-11-16", 16.0],
+        ["2026-11-17", 15.5],
+        ["2026-11-18", 15.5],
+        ["2026-11-19", 15.5],
+        ["2026-11-20", 15.5],
+        ["2026-11-21", 14.5],
+        ["2026-11-22", 14.5],
+        ["2026-11-23", 14.5],
+        ["2026-11-24", 14.5],
+        ["2026-11-25", 14.5],
+        ["2026-11-26", 14.5],
+        ["2026-11-27", 14.5],
+        ["2026-11-28", 13.5],
+        ["2026-11-29", 13.5],
+        ["2026-11-30", 13.5],
+        ["2026-12-01", 13.5],
+        ["2026-12-02", 13.5],
+        ["2026-12-03", 13.5],
+        ["2026-12-04", 13.5],
+        ["2026-12-05", 13.0],
+        ["2026-12-06", 13.0],
+        ["2026-12-07", 12.5],
+        ["2026-12-08", 12.5],
+        ["2026-12-09", 13.0],
+        ["2026-12-10", 12.5],
+        ["2026-12-11", 12.5],
+        ["2026-12-12", 12.5],
+        ["2026-12-13", 12.5],
+        ["2026-12-14", 12.5],
+        ["2026-12-19", 10.0],
+        ["2026-12-20", 10.0],
+        ["2026-12-26", 9.0]
+      ]},
+      {name: "law by end of 2027", data: [
+        ["2026-11-01", 21.5],
+        ["2026-11-02", 21.5],
+        ["2026-11-03", 21.0],
+        ["2026-11-04", 21.5],
+        ["2026-11-05", 21.5],
+        ["2026-11-06", 21.5],
+        ["2026-11-07", 21.5],
+        ["2026-11-08", 21.5],
+        ["2026-11-09", 21.0],
+        ["2026-11-10", 21.5],
+        ["2026-11-11", 21.0],
+        ["2026-11-12", 20.5],
+        ["2026-11-13", 20.0],
+        ["2026-11-14", 20.5],
+        ["2026-11-15", 19.5],
+        ["2026-11-16", 19.5],
+        ["2026-11-17", 19.5],
+        ["2026-11-18", 19.5],
+        ["2026-11-19", 19.5],
+        ["2026-11-20", 19.5],
+        ["2026-11-21", 19.5],
+        ["2026-11-22", 19.5],
+        ["2026-11-23", 19.5],
+        ["2026-11-24", 19.0],
+        ["2026-11-25", 19.0],
+        ["2026-11-26", 19.0],
+        ["2026-11-27", 18.5],
+        ["2026-11-28", 24.0],
+        ["2026-11-29", 21.0],
+        ["2026-11-30", 21.5],
+        ["2026-12-01", 21.5],
+        ["2026-12-02", 21.5],
+        ["2026-12-03", 21.0],
+        ["2026-12-04", 21.5],
+        ["2026-12-05", 22.0],
+        ["2026-12-06", 20.5],
+        ["2026-12-07", 21.0],
+        ["2026-12-08", 21.0],
+        ["2026-12-09", 21.0],
+        ["2026-12-10", 21.5],
+        ["2026-12-11", 22.0],
+        ["2026-12-12", 22.0],
+        ["2026-12-13", 22.0],
+        ["2026-12-14", 21.5],
+        ["2026-12-15", 22.0],
+        ["2026-12-16", 21.5],
+        ["2026-12-19", 21.0],
+        ["2026-12-20", 19.0],
+        ["2026-12-21", 18.5],
+        ["2026-12-22", 19.0],
+        ["2026-12-23", 18.5]
+      ]}
+    ],
+
+    // Governor's pause contracts. Each row holds the deadline and the quote midpoint in percent.
+    pause: [
+      ["2027-02-01", 55.5],
+      ["2027-04-01", 69.0],
+      ["2027-07-01", 77.5]
+    ],
+
+    // Trading days after November 4. Each row holds the date, Texas %, peers % and gap in points.
+    post: [
+      ["2026-11-05", -13.188, -18.059, 4.872],
+      ["2026-11-06", 10.996, 11.536, -0.54],
+      ["2026-11-09", 5.909, 6.168, -0.259],
+      ["2026-11-10", -3.282, -1.395, -1.887],
+      ["2026-11-11", 8.766, 7.876, 0.891],
+      ["2026-11-12", -2.645, -5.579, 2.933],
+      ["2026-11-13", -3.571, -5.199, 1.628],
+      ["2026-11-16", -6.964, -7.578, 0.613],
+      ["2026-11-17", -1.828, -0.947, -0.88],
+      ["2026-11-18", 1.192, 1.38, -0.188],
+      ["2026-11-19", -5.039, -3.321, -1.717],
+      ["2026-11-20", -14.898, -18.701, 3.803],
+      ["2026-11-23", 14.393, 18.321, -3.928],
+      ["2026-11-24", -9.814, -10.476, 0.663],
+      ["2026-11-25", -0.229, -2.127, 1.899],
+      ["2026-11-27", 2.907, 3.935, -1.028],
+      ["2026-11-30", 5.955, 7.326, -1.371],
+      ["2026-12-01", 5.922, 10.671, -4.749],
+      ["2026-12-02", 2.727, 3.675, -0.948],
+      ["2026-12-03", -1.124, -3.555, 2.431],
+      ["2026-12-04", -9.453, -10.855, 1.403],
+      ["2026-12-07", -4.914, -6.648, 1.734],
+      ["2026-12-08", -0.728, -1.727, 0.999],
+      ["2026-12-09", 9.991, 4.262, 5.729],
+      ["2026-12-10", -4.757, -8.899, 4.141],
+      ["2026-12-11", -8.816, -7.196, -1.62],
+      ["2026-12-14", -4.443, -3.924, -0.52],
+      ["2026-12-15", 0.586, 6.448, -5.862],
+      ["2026-12-16", 3.353, 4.53, -1.177],
+      ["2026-12-17", 10.674, 4.81, 5.864],
+      ["2026-12-18", 6.662, 5.757, 0.905],
+      ["2026-12-21", -5.561, -7.081, 1.519],
+      ["2026-12-22", -7.235, -3.959, -3.276],
+      ["2026-12-23", 3.417, 6.372, -2.955],
+      ["2026-12-24", 4.998, 2.501, 2.497]
+    ],
+    postThreshold: 3.886,
+
+    // The same daily rows under other stock choices, for the buttons above the first chart.
+    versions: {
+      mara: [["2026-07-28", -4.519, -3.424, -1.094, -0.972],
+        ["2026-07-29", -12.505, -13.816, 1.311, -2.037],
+        ["2026-07-30", 22.583, 23.907, -1.325, 3.297],
+        ["2026-07-31", -3.709, -2.024, -1.685, 0.65],
+        ["2026-08-03", 6.808, 6.73, 0.078, 1.756],
+        ["2026-08-04", -2.509, 1.947, -4.456, 3.397],
+        ["2026-08-05", -6.752, -4.428, -2.323, -0.905],
+        ["2026-08-06", -2.794, -3.09, 0.297, -0.369],
+        ["2026-08-07", -0.452, 1.409, -1.861, 1.173],
+        ["2026-08-10", -5.451, -6.459, 1.008, -0.299],
+        ["2026-08-11", 2.236, -0.534, 2.77, -0.336],
+        ["2026-08-12", 4.892, 6.258, -1.367, 0.731],
+        ["2026-08-13", -3.37, -4.099, 0.73, 1.157],
+        ["2026-08-14", 2.686, 3.968, -1.282, -0.137],
+        ["2026-08-17", 2.409, 3.672, -1.262, -0.164],
+        ["2026-08-18", -7.604, -12.372, 4.768, -1.693],
+        ["2026-08-19", 2.404, 0.933, 1.471, -0.199],
+        ["2026-08-20", 6.111, 2.59, 3.521, -0.719],
+        ["2026-08-21", -2.742, -3.255, 0.513, 0.353],
+        ["2026-08-24", -2.509, -1.642, -0.867, -0.998],
+        ["2026-08-25", 6.307, 7.644, -1.338, 0.623],
+        ["2026-08-26", -3.604, -5.568, 1.964, 0.091],
+        ["2026-08-27", 3.831, 3.293, 0.538, 1.369],
+        ["2026-08-28", -9.445, -7.958, -1.487, -0.649],
+        ["2026-08-31", 2.031, -0.949, 2.979, 0.046],
+        ["2026-09-01", -3.756, -3.474, -0.282, -1.272],
+        ["2026-09-02", 3.922, 1.928, 1.994, 0.226],
+        ["2026-09-03", 9.676, 5.866, 3.81, 1.189],
+        ["2026-09-04", 1.18, 2.679, -1.498, 0.18],
+        ["2026-09-08", 4.605, 7.425, -2.82, -0.083],
+        ["2026-09-09", -3.864, -2.335, -1.53, -0.285],
+        ["2026-09-10", -4.209, -6.144, 1.935, -1.064],
+        ["2026-09-11", 3.692, 3.131, 0.561, 0.873],
+        ["2026-09-14", -3.703, -5.163, 1.46, -0.797],
+        ["2026-09-15", -4.563, -4.823, 0.26, -0.654],
+        ["2026-09-16", 3.003, 3.9, -0.897, 0.026],
+        ["2026-09-17", 2.455, 7.168, -4.712, 1.731],
+        ["2026-09-18", 8.923, 8.838, 0.084, 0.632],
+        ["2026-09-21", 2.364, 0.873, 1.491, 2.775],
+        ["2026-09-22", 2.595, 1.604, 0.992, 0.808],
+        ["2026-09-23", -3.71, -3.982, 0.271, -0.836],
+        ["2026-09-24", -1.683, -1.684, 0.001, -0.015],
+        ["2026-09-25", -3.258, -2.779, -0.479, 0.459],
+        ["2026-09-28", -4.649, -5.908, 1.259, -1.071],
+        ["2026-09-29", -0.88, 1.516, -2.396, 0.19],
+        ["2026-09-30", -2.924, -2.745, -0.18, 0.249],
+        ["2026-10-01", -0.529, -1.706, 1.176, 0.306],
+        ["2026-10-02", 1.178, 5.141, -3.963, 1.017],
+        ["2026-10-05", -1.328, -3.688, 2.359, 0.883],
+        ["2026-10-06", -0.489, 1.585, -2.074, 0.458],
+        ["2026-10-07", -5.331, -5.036, -0.295, -0.254],
+        ["2026-10-08", -6.139, -2.619, -3.521, -1.34],
+        ["2026-10-09", -0.609, -1.944, 1.334, 0.494],
+        ["2026-10-12", -2.297, -2.547, 0.25, -0.696],
+        ["2026-10-13", -2.633, -3.098, 0.465, -0.331],
+        ["2026-10-14", -10.796, -10.287, -0.509, -1.966],
+        ["2026-10-15", 1.967, 0.552, 1.415, -0.13],
+        ["2026-10-16", -9.969, -10.796, 0.827, -2.5],
+        ["2026-10-19", 0.045, 4.406, -4.361, 1.206],
+        ["2026-10-20", -0.497, -0.216, -0.281, -0.102],
+        ["2026-10-21", 4.35, 5.55, -1.2, 1.055],
+        ["2026-10-22", -8.014, -7.838, -0.177, -2.859],
+        ["2026-10-23", -3.029, -3.763, 0.734, -0.01],
+        ["2026-10-26", 0.866, -0.92, 1.786, 1.107],
+        ["2026-10-27", 7.018, 6.317, 0.701, 1.271],
+        ["2026-10-28", 5.733, 6.255, -0.522, 0.605],
+        ["2026-10-29", -5.561, -4.872, -0.689, -1.415],
+        ["2026-10-30", -8.455, -9.52, 1.065, -3.474],
+        ["2026-11-02", -6.699, -8.603, 1.904, -1.361],
+        ["2026-11-03", 14.002, 12.838, 1.165, 0.615],
+        ["2026-11-04", -13.199, -5.424, -7.775, 0.973]],
+      nocifr: [["2026-07-28", -4.53, -3.424, -1.105, -0.972],
+        ["2026-07-29", -12.493, -13.816, 1.323, -2.037],
+        ["2026-07-30", 22.455, 23.907, -1.453, 3.297],
+        ["2026-07-31", -4.137, -2.024, -2.113, 0.65],
+        ["2026-08-03", 7.202, 6.73, 0.472, 1.756],
+        ["2026-08-04", 0.148, 1.947, -1.799, 3.397],
+        ["2026-08-05", -6.994, -4.428, -2.565, -0.905],
+        ["2026-08-06", -2.21, -3.09, 0.88, -0.369],
+        ["2026-08-07", 2.051, 1.409, 0.642, 1.173],
+        ["2026-08-10", -5.627, -6.459, 0.833, -0.299],
+        ["2026-08-11", 1.694, -0.534, 2.227, -0.336],
+        ["2026-08-12", 6.482, 6.258, 0.224, 0.731],
+        ["2026-08-13", -2.191, -4.099, 1.909, 1.157],
+        ["2026-08-14", 2.199, 3.968, -1.769, -0.137],
+        ["2026-08-17", 1.298, 3.672, -2.374, -0.164],
+        ["2026-08-18", -6.201, -12.372, 6.171, -1.693],
+        ["2026-08-19", 1.999, 0.933, 1.066, -0.199],
+        ["2026-08-20", 3.204, 2.59, 0.614, -0.719],
+        ["2026-08-21", -2.26, -3.255, 0.995, 0.353],
+        ["2026-08-24", -2.944, -1.642, -1.302, -0.998],
+        ["2026-08-25", 6.46, 7.644, -1.184, 0.623],
+        ["2026-08-26", -3.672, -5.568, 1.896, 0.091],
+        ["2026-08-27", 3.127, 3.293, -0.166, 1.369],
+        ["2026-08-28", -9.255, -7.958, -1.297, -0.649],
+        ["2026-08-31", 2.268, -0.949, 3.216, 0.046],
+        ["2026-09-01", -2.945, -3.474, 0.528, -1.272],
+        ["2026-09-02", 4.321, 1.928, 2.394, 0.226],
+        ["2026-09-03", 8.209, 5.866, 2.343, 1.189],
+        ["2026-09-04", 1.863, 2.679, -0.816, 0.18],
+        ["2026-09-08", 4.673, 7.425, -2.752, -0.083],
+        ["2026-09-09", -3.812, -2.335, -1.478, -0.285],
+        ["2026-09-10", -3.866, -6.144, 2.279, -1.064],
+        ["2026-09-11", 2.908, 3.131, -0.223, 0.873],
+        ["2026-09-14", -2.75, -5.163, 2.413, -0.797],
+        ["2026-09-15", -5.408, -4.823, -0.584, -0.654],
+        ["2026-09-16", 2.249, 3.9, -1.651, 0.026],
+        ["2026-09-17", 1.995, 7.168, -5.172, 1.731],
+        ["2026-09-18", 7.881, 8.838, -0.957, 0.632],
+        ["2026-09-21", 2.707, 0.873, 1.835, 2.775],
+        ["2026-09-22", 2.983, 1.604, 1.379, 0.808],
+        ["2026-09-23", -4.083, -3.982, -0.101, -0.836],
+        ["2026-09-24", -1.378, -1.684, 0.306, -0.015],
+        ["2026-09-25", -3.659, -2.779, -0.881, 0.459],
+        ["2026-09-28", -4.7, -5.908, 1.207, -1.071],
+        ["2026-09-29", -0.729, 1.516, -2.244, 0.19],
+        ["2026-09-30", -1.973, -2.745, 0.772, 0.249],
+        ["2026-10-01", 0.047, -1.706, 1.753, 0.306],
+        ["2026-10-02", 1.318, 5.141, -3.823, 1.017],
+        ["2026-10-05", -1.493, -3.688, 2.195, 0.883],
+        ["2026-10-06", -0.318, 1.585, -1.903, 0.458],
+        ["2026-10-07", -5.09, -5.036, -0.054, -0.254],
+        ["2026-10-08", -6.303, -2.619, -3.684, -1.34],
+        ["2026-10-09", -0.295, -1.944, 1.648, 0.494],
+        ["2026-10-12", -1.94, -2.547, 0.607, -0.696],
+        ["2026-10-13", 0.117, -3.098, 3.215, -0.331],
+        ["2026-10-14", -10.693, -10.287, -0.405, -1.966],
+        ["2026-10-15", 2.395, 0.552, 1.843, -0.13],
+        ["2026-10-16", -9.914, -10.796, 0.883, -2.5],
+        ["2026-10-19", 0.677, 4.406, -3.729, 1.206],
+        ["2026-10-20", -0.917, -0.216, -0.701, -0.102],
+        ["2026-10-21", 4.785, 5.55, -0.765, 1.055],
+        ["2026-10-22", -8.07, -7.838, -0.233, -2.859],
+        ["2026-10-23", -2.608, -3.763, 1.155, -0.01],
+        ["2026-10-26", 2.663, -0.92, 3.584, 1.107],
+        ["2026-10-27", 7.116, 6.317, 0.799, 1.271],
+        ["2026-10-28", 6.533, 6.255, 0.278, 0.605],
+        ["2026-10-29", -5.56, -4.872, -0.687, -1.415],
+        ["2026-10-30", -8.788, -9.52, 0.732, -3.474],
+        ["2026-11-02", -7.318, -8.603, 1.284, -1.361],
+        ["2026-11-03", 13.574, 12.838, 0.736, 0.615],
+        ["2026-11-04", -13.798, -5.424, -8.375, 0.973]],
+      wulf: [["2026-07-28", -4.76, -3.933, -0.827, -0.972],
+        ["2026-07-29", -12.669, -13.112, 0.443, -2.037],
+        ["2026-07-30", 23.577, 21.969, 1.608, 3.297],
+        ["2026-07-31", -3.605, -1.649, -1.956, 0.65],
+        ["2026-08-03", 7.41, 6.695, 0.715, 1.756],
+        ["2026-08-04", -3.011, 1.386, -4.397, 3.397],
+        ["2026-08-05", -7.234, -4.382, -2.851, -0.905],
+        ["2026-08-06", -2.302, -2.89, 0.588, -0.369],
+        ["2026-08-07", 0.51, -0.082, 0.592, 1.173],
+        ["2026-08-10", -5.491, -6.024, 0.533, -0.299],
+        ["2026-08-11", 2.433, 0.776, 1.657, -0.336],
+        ["2026-08-12", 5.953, 5.048, 0.905, 0.731],
+        ["2026-08-13", -3.151, -4.439, 1.288, 1.157],
+        ["2026-08-14", 3.245, 4.832, -1.587, -0.137],
+        ["2026-08-17", 1.761, 2.87, -1.109, -0.164],
+        ["2026-08-18", -7.561, -11.998, 4.437, -1.693],
+        ["2026-08-19", 1.344, 0.366, 0.978, -0.199],
+        ["2026-08-20", 4.224, 3.77, 0.455, -0.719],
+        ["2026-08-21", -3.487, -3.811, 0.324, 0.353],
+        ["2026-08-24", -2.869, -1.436, -1.433, -0.998],
+        ["2026-08-25", 6.405, 6.905, -0.5, 0.623],
+        ["2026-08-26", -3.294, -4.427, 1.134, 0.091],
+        ["2026-08-27", 3.438, 3.281, 0.157, 1.369],
+        ["2026-08-28", -9.312, -7.609, -1.703, -0.649],
+        ["2026-08-31", 2.249, -1.11, 3.359, 0.046],
+        ["2026-09-01", -3.505, -3.373, -0.131, -1.272],
+        ["2026-09-02", 4.237, 1.672, 2.565, 0.226],
+        ["2026-09-03", 9.452, 7.082, 2.37, 1.189],
+        ["2026-09-04", 1.916, 2.361, -0.444, 0.18],
+        ["2026-09-08", 4.606, 7.675, -3.069, -0.083],
+        ["2026-09-09", -4.789, -2.919, -1.871, -0.285],
+        ["2026-09-10", -4.229, -6.023, 1.794, -1.064],
+        ["2026-09-11", 3.468, 3.326, 0.142, 0.873],
+        ["2026-09-14", -3.642, -5.971, 2.328, -0.797],
+        ["2026-09-15", -5.023, -5.327, 0.304, -0.654],
+        ["2026-09-16", 3.959, 4.67, -0.711, 0.026],
+        ["2026-09-17", 1.859, 7.118, -5.258, 1.731],
+        ["2026-09-18", 7.958, 6.985, 0.973, 0.632],
+        ["2026-09-21", 2.776, 1.444, 1.332, 2.775],
+        ["2026-09-22", 2.587, 0.84, 1.747, 0.808],
+        ["2026-09-23", -4.042, -4.539, 0.498, -0.836],
+        ["2026-09-24", -1.375, -1.245, -0.13, -0.015],
+        ["2026-09-25", -3.336, -2.978, -0.358, 0.459],
+        ["2026-09-28", -4.877, -5.252, 0.375, -1.071],
+        ["2026-09-29", -0.858, 0.944, -1.802, 0.19],
+        ["2026-09-30", -2.408, -2.47, 0.062, 0.249],
+        ["2026-10-01", -0.423, -0.889, 0.466, 0.306],
+        ["2026-10-02", 1.378, 4.724, -3.346, 1.017],
+        ["2026-10-05", -1.487, -3.965, 2.478, 0.883],
+        ["2026-10-06", -0.229, 1.463, -1.691, 0.458],
+        ["2026-10-07", -5.285, -4.627, -0.659, -0.254],
+        ["2026-10-08", -6.498, -3.482, -3.016, -1.34],
+        ["2026-10-09", -0.207, -1.003, 0.796, 0.494],
+        ["2026-10-12", -2.321, -2.666, 0.345, -0.696],
+        ["2026-10-13", -2.46, -2.464, 0.004, -0.331],
+        ["2026-10-14", -11.023, -11.072, 0.049, -1.966],
+        ["2026-10-15", 2.117, 3.488, -1.371, -0.13],
+        ["2026-10-16", -10.043, -9.68, -0.362, -2.5],
+        ["2026-10-19", 0.453, 4.022, -3.569, 1.206],
+        ["2026-10-20", -0.867, -0.282, -0.585, -0.102],
+        ["2026-10-21", 4.391, 5.782, -1.391, 1.055],
+        ["2026-10-22", -8.231, -8.987, 0.756, -2.859],
+        ["2026-10-23", -3.0, -2.508, -0.491, -0.01],
+        ["2026-10-26", 1.551, 1.33, 0.221, 1.107],
+        ["2026-10-27", 7.69, 6.103, 1.587, 1.271],
+        ["2026-10-28", 6.147, 6.171, -0.025, 0.605],
+        ["2026-10-29", -6.184, -4.912, -1.271, -1.415],
+        ["2026-10-30", -9.03, -9.013, -0.017, -3.474],
+        ["2026-11-02", -7.034, -7.98, 0.946, -1.361],
+        ["2026-11-03", 14.532, 13.403, 1.129, 0.615],
+        ["2026-11-04", -15.029, -5.824, -9.205, 0.973]],
+      riot: [["2026-07-28", -4.52, -3.424, -1.096, -0.972],
+        ["2026-07-29", -12.911, -13.816, 0.905, -2.037],
+        ["2026-07-30", 23.193, 23.907, -0.715, 3.297],
+        ["2026-07-31", -4.474, -2.024, -2.449, 0.65],
+        ["2026-08-03", 7.208, 6.73, 0.478, 1.756],
+        ["2026-08-04", -2.4, 1.947, -4.347, 3.397],
+        ["2026-08-05", -6.075, -4.428, -1.646, -0.905],
+        ["2026-08-06", -2.144, -3.09, 0.947, -0.369],
+        ["2026-08-07", -0.117, 1.409, -1.526, 1.173],
+        ["2026-08-10", -5.485, -6.459, 0.974, -0.299],
+        ["2026-08-11", 2.749, -0.534, 3.283, -0.336],
+        ["2026-08-12", 5.026, 6.258, -1.232, 0.731],
+        ["2026-08-13", -3.537, -4.099, 0.563, 1.157],
+        ["2026-08-14", 2.535, 3.968, -1.433, -0.137],
+        ["2026-08-17", 2.366, 3.672, -1.306, -0.164],
+        ["2026-08-18", -7.241, -12.372, 5.131, -1.693],
+        ["2026-08-19", 1.534, 0.933, 0.601, -0.199],
+        ["2026-08-20", 4.896, 2.59, 2.306, -0.719],
+        ["2026-08-21", -3.82, -3.255, -0.565, 0.353],
+        ["2026-08-24", -2.248, -1.642, -0.606, -0.998],
+        ["2026-08-25", 6.421, 7.644, -1.224, 0.623],
+        ["2026-08-26", -3.285, -5.568, 2.284, 0.091],
+        ["2026-08-27", 3.083, 3.293, -0.21, 1.369],
+        ["2026-08-28", -9.269, -7.958, -1.311, -0.649],
+        ["2026-08-31", 1.879, -0.949, 2.828, 0.046],
+        ["2026-09-01", -3.978, -3.474, -0.504, -1.272],
+        ["2026-09-02", 4.323, 1.928, 2.395, 0.226],
+        ["2026-09-03", 10.117, 5.866, 4.252, 1.189],
+        ["2026-09-04", 2.117, 2.679, -0.561, 0.18],
+        ["2026-09-08", 4.19, 7.425, -3.235, -0.083],
+        ["2026-09-09", -4.133, -2.335, -1.799, -0.285],
+        ["2026-09-10", -4.37, -6.144, 1.775, -1.064],
+        ["2026-09-11", 3.304, 3.131, 0.173, 0.873],
+        ["2026-09-14", -3.439, -5.163, 1.724, -0.797],
+        ["2026-09-15", -5.181, -4.823, -0.357, -0.654],
+        ["2026-09-16", 3.849, 3.9, -0.051, 0.026],
+        ["2026-09-17", 2.803, 7.168, -4.365, 1.731],
+        ["2026-09-18", 8.056, 8.838, -0.782, 0.632],
+        ["2026-09-21", 2.615, 0.873, 1.743, 2.775],
+        ["2026-09-22", 2.673, 1.604, 1.069, 0.808],
+        ["2026-09-23", -3.529, -3.982, 0.453, -0.836],
+        ["2026-09-24", -1.963, -1.684, -0.279, -0.015],
+        ["2026-09-25", -3.121, -2.779, -0.342, 0.459],
+        ["2026-09-28", -5.064, -5.908, 0.844, -1.071],
+        ["2026-09-29", -0.892, 1.516, -2.408, 0.19],
+        ["2026-09-30", -2.973, -2.745, -0.228, 0.249],
+        ["2026-10-01", -0.8, -1.706, 0.906, 0.306],
+        ["2026-10-02", 1.25, 5.141, -3.891, 1.017],
+        ["2026-10-05", -1.586, -3.688, 2.102, 0.883],
+        ["2026-10-06", -0.527, 1.585, -2.112, 0.458],
+        ["2026-10-07", -4.748, -5.036, 0.288, -0.254],
+        ["2026-10-08", -6.944, -2.619, -4.325, -1.34],
+        ["2026-10-09", -0.128, -1.944, 1.816, 0.494],
+        ["2026-10-12", -2.344, -2.547, 0.203, -0.696],
+        ["2026-10-13", -1.848, -3.098, 1.25, -0.331],
+        ["2026-10-14", -10.756, -10.287, -0.468, -1.966],
+        ["2026-10-15", 2.206, 0.552, 1.653, -0.13],
+        ["2026-10-16", -10.283, -10.796, 0.514, -2.5],
+        ["2026-10-19", 0.681, 4.406, -3.725, 1.206],
+        ["2026-10-20", -0.961, -0.216, -0.746, -0.102],
+        ["2026-10-21", 3.962, 5.55, -1.588, 1.055],
+        ["2026-10-22", -8.202, -7.838, -0.365, -2.859],
+        ["2026-10-23", -2.965, -3.763, 0.797, -0.01],
+        ["2026-10-26", 1.373, -0.92, 2.293, 1.107],
+        ["2026-10-27", 7.693, 6.317, 1.376, 1.271],
+        ["2026-10-28", 6.216, 6.255, -0.039, 0.605],
+        ["2026-10-29", -5.972, -4.872, -1.1, -1.415],
+        ["2026-10-30", -8.653, -9.52, 0.867, -3.474],
+        ["2026-11-02", -7.124, -8.603, 1.479, -1.361],
+        ["2026-11-03", 15.179, 12.838, 2.341, 0.615],
+        ["2026-11-04", -10.919, -5.424, -5.496, 0.973]],
+      qqq: [["2026-07-28", -4.76, -0.972, -3.788, -0.972],
+        ["2026-07-29", -12.669, -2.037, -10.631, -2.037],
+        ["2026-07-30", 23.577, 3.297, 20.28, 3.297],
+        ["2026-07-31", -3.605, 0.65, -4.255, 0.65],
+        ["2026-08-03", 7.41, 1.756, 5.655, 1.756],
+        ["2026-08-04", -3.011, 3.397, -6.408, 3.397],
+        ["2026-08-05", -7.234, -0.905, -6.329, -0.905],
+        ["2026-08-06", -2.302, -0.369, -1.933, -0.369],
+        ["2026-08-07", 0.51, 1.173, -0.663, 1.173],
+        ["2026-08-10", -5.491, -0.299, -5.192, -0.299],
+        ["2026-08-11", 2.433, -0.336, 2.768, -0.336],
+        ["2026-08-12", 5.953, 0.731, 5.222, 0.731],
+        ["2026-08-13", -3.151, 1.157, -4.308, 1.157],
+        ["2026-08-14", 3.245, -0.137, 3.382, -0.137],
+        ["2026-08-17", 1.761, -0.164, 1.925, -0.164],
+        ["2026-08-18", -7.561, -1.693, -5.868, -1.693],
+        ["2026-08-19", 1.344, -0.199, 1.543, -0.199],
+        ["2026-08-20", 4.224, -0.719, 4.944, -0.719],
+        ["2026-08-21", -3.487, 0.353, -3.84, 0.353],
+        ["2026-08-24", -2.869, -0.998, -1.871, -0.998],
+        ["2026-08-25", 6.405, 0.623, 5.782, 0.623],
+        ["2026-08-26", -3.294, 0.091, -3.385, 0.091],
+        ["2026-08-27", 3.438, 1.369, 2.069, 1.369],
+        ["2026-08-28", -9.312, -0.649, -8.663, -0.649],
+        ["2026-08-31", 2.249, 0.046, 2.203, 0.046],
+        ["2026-09-01", -3.505, -1.272, -2.232, -1.272],
+        ["2026-09-02", 4.237, 0.226, 4.011, 0.226],
+        ["2026-09-03", 9.452, 1.189, 8.264, 1.189],
+        ["2026-09-04", 1.916, 0.18, 1.737, 0.18],
+        ["2026-09-08", 4.606, -0.083, 4.69, -0.083],
+        ["2026-09-09", -4.789, -0.285, -4.504, -0.285],
+        ["2026-09-10", -4.229, -1.064, -3.165, -1.064],
+        ["2026-09-11", 3.468, 0.873, 2.595, 0.873],
+        ["2026-09-14", -3.642, -0.797, -2.845, -0.797],
+        ["2026-09-15", -5.023, -0.654, -4.369, -0.654],
+        ["2026-09-16", 3.959, 0.026, 3.934, 0.026],
+        ["2026-09-17", 1.859, 1.731, 0.128, 1.731],
+        ["2026-09-18", 7.958, 0.632, 7.326, 0.632],
+        ["2026-09-21", 2.776, 2.775, 0.001, 2.775],
+        ["2026-09-22", 2.587, 0.808, 1.779, 0.808],
+        ["2026-09-23", -4.042, -0.836, -3.206, -0.836],
+        ["2026-09-24", -1.375, -0.015, -1.36, -0.015],
+        ["2026-09-25", -3.336, 0.459, -3.795, 0.459],
+        ["2026-09-28", -4.877, -1.071, -3.806, -1.071],
+        ["2026-09-29", -0.858, 0.19, -1.048, 0.19],
+        ["2026-09-30", -2.408, 0.249, -2.658, 0.249],
+        ["2026-10-01", -0.423, 0.306, -0.729, 0.306],
+        ["2026-10-02", 1.378, 1.017, 0.361, 1.017],
+        ["2026-10-05", -1.487, 0.883, -2.37, 0.883],
+        ["2026-10-06", -0.229, 0.458, -0.686, 0.458],
+        ["2026-10-07", -5.285, -0.254, -5.031, -0.254],
+        ["2026-10-08", -6.498, -1.34, -5.159, -1.34],
+        ["2026-10-09", -0.207, 0.494, -0.7, 0.494],
+        ["2026-10-12", -2.321, -0.696, -1.625, -0.696],
+        ["2026-10-13", -2.46, -0.331, -2.129, -0.331],
+        ["2026-10-14", -11.023, -1.966, -9.057, -1.966],
+        ["2026-10-15", 2.117, -0.13, 2.247, -0.13],
+        ["2026-10-16", -10.043, -2.5, -7.543, -2.5],
+        ["2026-10-19", 0.453, 1.206, -0.753, 1.206],
+        ["2026-10-20", -0.867, -0.102, -0.766, -0.102],
+        ["2026-10-21", 4.391, 1.055, 3.336, 1.055],
+        ["2026-10-22", -8.231, -2.859, -5.372, -2.859],
+        ["2026-10-23", -3.0, -0.01, -2.99, -0.01],
+        ["2026-10-26", 1.551, 1.107, 0.444, 1.107],
+        ["2026-10-27", 7.69, 1.271, 6.42, 1.271],
+        ["2026-10-28", 6.147, 0.605, 5.542, 0.605],
+        ["2026-10-29", -6.184, -1.415, -4.768, -1.415],
+        ["2026-10-30", -9.03, -3.474, -5.556, -3.474],
+        ["2026-11-02", -7.034, -1.361, -5.673, -1.361],
+        ["2026-11-03", 14.532, 0.615, 13.917, 0.615],
+        ["2026-11-04", -15.029, 0.973, -16.002, 0.973]]
+    },
+
+    // The CSV also includes Kalshi odds at the final stock close.
+    finalOdds: 99.7,
+
+    // Chart scales, date labels and election-night markers.
+    axis: {
+      gap: [5, 0, -5, -10],
+      wideDays: [0, 13, 24, 35, 45, 56],
+      narrowDays: [0, 24, 45],
+      monthly: ["2026-07-31", "2026-09-01", "2026-10-01", "2026-11-03"],
+      hours: [8, 12, 16, 20, 24],
+      night: [0, 25, 50, 75, 100],
+      odds: [0, 10, 20, 30, 40],
+      relative: [-10, -5, 0, 5, 10],
+      stockClose: 16,
+      jump: 21
+    }
+  };
+  // ===== END CHART DATA =====
+
+  const el = id => document.getElementById(id);
+  const axis = data.axis;
+  const ns = 'http://www.w3.org/2000/svg';
+  const hot = '#e25921', blue = '#405c78', grey = '#dfe4e9', ink = '#182a40';
+  const plotters = new Map();
+  const day = (v,full=false) => new Date(v+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:full?'long':'short',day:'numeric',year:full?'numeric':undefined});
+  const signed = (v,places=1) => (v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(places);
+  const time = v => ((v%12)||12)+(v<12||v===24?' am':' pm');
+  const ordinal = n => n+(['th','st','nd','rd'][n%100>10&&n%100<14 ? 0:n%10]||'th');
+  function svgTag(parent,tag,props,txt) {
+    const child=document.createElementNS(ns,tag);
+    for (const [name,value] of Object.entries(props)) child.setAttribute(name,value);
+    if (txt!=null) child.textContent=txt;
+    parent.append(child);
+    return child;
   }
-  window.addEventListener("hashchange", show);
-  show();
+  function base(host, label) {
+    const w=host.clientWidth, h=host.clientHeight;
+    host.replaceChildren();
+    const svg=svgTag(host,'svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':label});
+    const line=(x1,y1,x2,y2,stroke,extra={})=>svgTag(svg,'line',{x1,y1,x2,y2,stroke,...extra});
+    const text=(x,y,s,anchor='start',cls='')=>svgTag(svg,'text',{x,y,'text-anchor':anchor,class:cls},s);
+    return {w,h,svg,line,text};
+  }
+  function slider(host,n,index,show,off) {
+    host.tabIndex=0;
+    host.setAttribute('role','slider');
+    host.setAttribute('aria-valuemin',1);host.setAttribute('aria-valuemax',n);
+    const select=i=>{
+      index=Math.min(n-1,Math.max(0,i));
+      host.setAttribute('aria-valuenow',index+1);
+      host.setAttribute('aria-valuetext',show(index));
+    };
+    host.onkeydown=e=>{
+      const dest={ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1,Home:0,End:n-1,PageUp:index+5,PageDown:index-5};
+      if(e.key==='Escape'){off();return}
+      if(Object.hasOwn(dest,e.key)){e.preventDefault();select(dest[e.key])}
+    };
+    host.onfocus=()=>select(index);
+    return select;
+  }
+  const last=data.days.length-1;
+  // Keep the downloadable data and the existing table aligned with the daily chart.
+  function syncHistory(){
+    const rows=el('history').querySelector('tbody');
+    const closingOdds=new Map(data.odds);
+    closingOdds.set(data.days[last][0],data.finalOdds);
+    const csv=['date,texas_pct,peers_pct,gap_pp,qqq_pct,kalshi_pct'];
+    while(rows.rows.length>data.days.length)rows.deleteRow(-1);
+    while(rows.rows.length<data.days.length)rows.insertRow();
+    data.days.forEach(([date,tx,peer,gap,qqq],i)=>{
+      const row=rows.rows[last-i];
+      const cells=[day(date),signed(tx)+'%',signed(peer)+'%',signed(gap)+' pts'];
+      cells.forEach((value,j)=>{
+        const cell=row.cells[j]||row.insertCell();
+        if(j)cell.className='num';
+        if(cell.textContent!==value)cell.textContent=value;
+      });
+      csv.push([date,...[tx,peer,gap,qqq,closingOdds.get(date)].map(v=>v==null?'':v.toFixed(3))].join(','));
+    });
+    document.querySelector('.export').href='data:text/csv;base64,'+btoa(csv.join('\n')+'\n');
+  }
+  syncHistory();
+  const rankOf=rows=>rows.map(r=>1+rows.filter(other=>Math.abs(other[3])>Math.abs(r[3])).length);
+  // The first chart can show the original comparison or one of the other stock choices.
+  let view=data.days, ranks=rankOf(view), animate=true;
+  const labels={base:['5 stocks','Peers','2 stocks'],mara:['6 stocks','Peers','2 stocks'],nocifr:['4 stocks','Peers','2 stocks'],wulf:['5 stocks','Peers','3 stocks'],riot:['6 stocks','Peers','2 stocks'],qqq:['5 stocks','Nasdaq-100','QQQ']};
+  function gapTicks(rows){
+    const v=rows.map(r=>r[3]),step=Math.max(...v)-Math.min(...v)>30?10:5;
+    const hi=Math.max(step,Math.ceil(Math.max(...v)/step)*step),lo=Math.min(-step,Math.floor(Math.min(...v)/step)*step);
+    return Array.from({length:1+(hi-lo)/step},(_,i)=>hi-i*step);
+  }
+  function fillTable(){
+    const rows=el('history').querySelector('tbody');
+    view.forEach(([date,tx,peer,gap],i)=>{
+      const row=rows.rows[last-i];
+      [day(date),signed(tx)+'%',signed(peer)+'%',signed(gap)+' pts'].forEach((value,j)=>{row.cells[j].textContent=value});
+    });
+  }
+  let pinned=last;
+  function barChart(host) {
+    const ticks=gapTicks(view);
+    const {w,h,svg,line,text}=base(host,'The gap on '+day(view[ranks.indexOf(1)][0],true).split(',')[0]+' was the largest of '+view.length+' trading days.');
+    const l=34,r=w-9,b=h-29,t=11,dx=(r-l)/(last+1),x=i=>l+(i+.5)*dx;
+    const y=v=>t+(ticks[0]-v)*(b-t)/(ticks[0]-ticks.at(-1));
+    for(const tick of ticks) {
+      const yy=Math.round(y(tick))+.5;
+      line(l,yy,r,yy,tick===0?'#9aa9b7':grey,{'stroke-dasharray':tick===0?'none':'3 3'});
+      text(l-9,yy+4,signed(tick,0),'end');
+    }
+    const width=dx*.71;
+    const bars=view.map(([date,tx,peers,gap],i)=>{
+      const bar=svgTag(svg,'rect',{x:x(i)-width/2,y:Math.min(y(0),y(gap)),width,height:Math.max(.6,Math.abs(y(gap)-y(0))),fill:i===last?hot:blue});
+      bar.style.transformOrigin=gap<0?'center top':'center bottom';bar.style.setProperty('--i',i);
+      return bar;
+    });
+    if(animate){svg.classList.add('rise');animate=false}
+    const xticks=[...(w>525?axis.wideDays:axis.narrowDays).filter(i=>i<last),last];
+    for(const i of xticks)text(i===0?l:i===last?r:x(i),h-6,day(view[i][0]),i===0?'start':i===last?'end':'middle',i===last?'annotation':'');
+    const ey=y(view[last][3])-7,ex=x(last)-width*.5-5;
+    line(ex-26,ey,ex,ey,hot);
+    text(ex-32,ey+4,'Day after election','end','annotation');
+    const cursor=line(0,t,0,b,'#9fadb9',{'stroke-dasharray':'3 3',visibility:'hidden'});
+    let shown=last;
+    function display(i){
+      if(shown!==last)bars[shown].setAttribute('fill',blue);
+      shown=i;
+      const [date,tx,peer,gap,qqq]=view[i];
+      const offset=x(i);
+      cursor.setAttribute('x1',offset);cursor.setAttribute('x2',offset);
+      cursor.setAttribute('visibility',i===last?'hidden':'visible');
+      bars[i].setAttribute('fill',i===last?hot:ink);
+      el('sel-day').textContent=day(date,true);
+      el('sel-gap').textContent=signed(gap)+' pts';
+      el('sel-rank').textContent=(ranks[i]===1?'Largest':ordinal(ranks[i])+' largest')+' gap in '+view.length+' trading days';
+      for (const [k,num] of [['tx',tx],['comp',peer],['qqq',qqq]])el('sel-'+k).textContent=signed(num)+'%';
+      el('reset').hidden=pinned===last&&i===last;
+      return day(date,true)+', gap '+signed(gap)+' percentage points, Texas '+signed(tx)+'%, peers '+signed(peer)+'%';
+    }
+    const reset=()=>{pinned=last;select(last)};
+    el('reset').onclick=reset;
+    host.setAttribute('aria-label','Daily return gap. Use left and right keys for trading days.');
+    const select=slider(host,last+1,pinned,display,reset);
+    const at=e=>Math.min(last,Math.max(0,Math.floor((e.clientX-host.getBoundingClientRect().left-l)/dx)));
+    host.onpointermove=e=>{if(e.pointerType==='mouse')select(at(e))};
+    host.onpointerleave=()=>select(pinned);
+    host.onclick=e=>{pinned=at(e);select(pinned)};
+    select(pinned);
+  }
+  // Line series use real time on the horizontal axis. The bar chart above uses trading days.
+  function lines(host,series,ticks,xLabels,unit,caption) {
+    if(!series.length || !series[0].data.length){host.textContent='No observations available.';return}
+    const {w,h,svg,line,text}=base(host,caption);
+    const clock=host.id==='night',law=host.id==='law';
+    const value=k=>clock?k:Date.parse(k);
+    const keys=[...new Set(series.flatMap(s=>s.data.map(p=>p[0])))].sort((a,b)=>value(a)-value(b));
+    const first=value(keys[0]),span=value(keys.at(-1))-first||1;
+    const left=unit==='%'?45:34,right=w-12,top=16,bottom=h-28;
+    const x=k=>left+(value(k)-first)/span*(right-left);
+    const y=v=>top+(ticks.at(-1)-v)/(ticks.at(-1)-ticks[0])*(bottom-top);
+    if(law){
+      const legend=document.createElement('div');legend.className='legend';
+      series.forEach(s=>{const mark=document.createElement('span');mark.style.setProperty('--line',s.col);mark.textContent=s.name;legend.append(mark)});
+      host.before(legend);
+      const old=legend.previousElementSibling;
+      if(old&&old.classList.contains('legend'))old.remove();
+    }
+    ticks.forEach(v=>{
+      line(left,y(v),right,y(v),v===0?'#a6b2be':grey,{'stroke-dasharray':v===0?'none':'3 3'});
+      text(left-9,y(v)+4,unit==='%'?v+'%':signed(v,0),'end');
+    });
+    xLabels.filter(k=>value(k)>=first&&value(k)<=first+span).forEach(k=>{
+      const p=x(k);text(p,h-6,clock?time(k):day(k),p>right-25?'end':p<left+22?'start':'middle');
+    });
+    if(clock){
+      line(x(axis.stockClose),top,x(axis.stockClose),bottom,'#8796a5',{'stroke-dasharray':'4 4'});
+      text(x(axis.stockClose)-6,top+6,'Stock close','end','annot2');
+    }
+    series.forEach(s=>{
+      const pts=s.data.map(([k,v])=>[x(k),y(v)]);
+      svgTag(svg,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.col,'stroke-width':2.35,'stroke-linejoin':'round','stroke-linecap':'round'});
+      if(host.id==='pause'){
+        s.data.forEach(([k,v])=>{
+          svgTag(svg,'circle',{cx:x(k),cy:y(v),r:4,fill:s.col});
+          text(x(k),y(v)-11,v.toFixed(1)+'%',x(k)>right-25?'end':x(k)<left+22?'start':'middle','annot2');
+        });
+      }else if(clock){
+        s.data.forEach(([k,v])=>{
+          svgTag(svg,'circle',{cx:x(k),cy:y(v),r:k===axis.stockClose||k===axis.jump?4:2.7,fill:k===axis.stockClose||k===axis.jump?hot:s.col});
+          if(k===axis.stockClose||k===axis.jump)text(x(k)-7,y(v)-10,Math.round(v)+'%','end','annotation');
+        });
+      }else{
+        const end=pts.at(-1);
+        svgTag(svg,'circle',{cx:end[0],cy:end[1],r:3.6,fill:s.col});
+      }
+    });
+    const cross=line(left,top,left,bottom,'#758598',{'stroke-dasharray':'3 3',visibility:'hidden'});
+    const tooltip=document.createElement('div');tooltip.className='hoverbox';tooltip.hidden=true;host.append(tooltip);
+    const off=()=>{tooltip.hidden=true;cross.setAttribute('visibility','hidden')};
+    function show(i){
+      const k=keys[i];const pos=x(k);
+      cross.setAttribute('visibility','visible');cross.setAttribute('x1',pos);cross.setAttribute('x2',pos);
+      const heading=document.createElement('b');heading.textContent=clock?time(k)+' ET':day(k,true);
+      tooltip.replaceChildren(heading);
+      series.forEach(s=>{
+        const p=s.data.find(([key])=>key===k);
+        if(!p)return;
+        const label=document.createElement('div');
+        label.textContent=s.name+'  '+(unit==='%'?Number(p[1].toFixed(1))+'%':signed(p[1])+' pts');
+        tooltip.append(label);
+      });
+      tooltip.hidden=false;
+      tooltip.style.top='12px';
+      tooltip.style.left=Math.max(0,Math.min(w-tooltip.offsetWidth,pos+tooltip.offsetWidth+15>w?pos-tooltip.offsetWidth-12:pos+12))+'px';
+      return tooltip.innerText.split('\n').join(', ');
+    }
+    host.setAttribute('aria-label',caption+' Use arrow keys to explore.');
+    const select=slider(host,keys.length,keys.length-1,show,off);
+    const at=e=>{
+      const u=e.clientX-host.getBoundingClientRect().left;
+      const i=keys.reduce((best,k,j)=>Math.abs(x(k)-u)<Math.abs(x(keys[best])-u)?j:best,0);
+      select(i);
+    };
+    select(keys.length-1);off();
+    host.onpointermove=at;host.onclick=at;host.onpointerleave=off;host.onblur=off;
+  }
+  document.querySelectorAll('.whatif button').forEach(button=>{
+    button.onclick=()=>{
+      const key=button.dataset.v;
+      view=key==='base'?data.days:data.versions[key];
+      ranks=rankOf(view);pinned=last;animate=true;
+      document.querySelectorAll('.whatif button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      el('lab-tx').textContent=labels[key][0];el('lab-peer-name').textContent=labels[key][1];el('lab-peer').textContent=labels[key][2];
+      el('row-qqq').hidden=key==='qqq';
+      el('gap-sub').textContent='Texas group minus '+(key==='qqq'?'Nasdaq-100 (QQQ)':'peers')+', in percentage points';
+      fillTable();
+      if(el('gap').clientWidth>0)barChart(el('gap'));
+      else{const r=view[last];el('sel-gap').textContent=signed(r[3])+' pts';el('sel-tx').textContent=signed(r[1])+'%';el('sel-comp').textContent=signed(r[2])+'%';el('sel-rank').textContent=(ranks[last]===1?'Largest':ordinal(ranks[last])+' largest')+' gap in '+view.length+' trading days'}
+    };
+  });
+  function tipFor(host){const tip=document.createElement('div');tip.className='hoverbox';tip.hidden=true;host.append(tip);return tip}
+  function showTip(tip,w,pos,head,body){
+    const b=document.createElement('b');b.textContent=head;const d=document.createElement('div');d.textContent=body;
+    tip.replaceChildren(b,d);tip.hidden=false;tip.style.top='8px';
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,pos+tip.offsetWidth+15>w?pos-tip.offsetWidth-12:pos+12))+'px';
+  }
+  // Daily gap after the election, with the flagged days in orange.
+  function postBars(host){
+    const rows=data.post,n=rows.length;
+    const {w,h,svg,line,text}=base(host,'Daily gap between the Texas group and its peers after November 4');
+    const l=34,r=w-9,b=h-29,t=11,dx=(r-l)/n,x=i=>l+(i+.5)*dx,ticks=gapTicks(rows);
+    const y=v=>t+(ticks[0]-v)*(b-t)/(ticks[0]-ticks.at(-1));
+    for(const tick of ticks){const yy=Math.round(y(tick))+.5;line(l,yy,r,yy,tick===0?'#9aa9b7':grey,{'stroke-dasharray':tick===0?'none':'3 3'});text(l-9,yy+4,signed(tick,0),'end')}
+    const width=dx*.71;
+    rows.forEach(([date,tx,peer,gap],i)=>svgTag(svg,'rect',{x:x(i)-width/2,y:Math.min(y(0),y(gap)),width,height:Math.max(.6,Math.abs(y(gap)-y(0))),fill:Math.abs(gap)>data.postThreshold?hot:blue}));
+    [0,Math.floor(n/2),n-1].forEach(i=>text(i===0?l:i===n-1?r:x(i),h-6,day(rows[i][0]),i===0?'start':i===n-1?'end':'middle'));
+    const tip=tipFor(host);
+    host.onpointermove=e=>{
+      const i=Math.min(n-1,Math.max(0,Math.floor((e.clientX-host.getBoundingClientRect().left-l)/dx))),[date,tx,peer,gap]=rows[i];
+      showTip(tip,w,x(i),day(date,true),'Texas '+signed(tx)+'%, peers '+signed(peer)+'%, gap '+signed(gap)+' pts');
+    };
+    host.onpointerleave=()=>{tip.hidden=true};
+  }
+  const attach=(name,draw)=>plotters.set(el(name),draw);
+  attach('gap',barChart);
+  attach('night',host=>lines(host,[{data:data.night,name:'Kalshi',col:blue}],axis.night,axis.hours,'%','Hourly election odds on November 3'));
+  attach('odds',host=>lines(host,[{data:data.odds,name:'Kalshi',col:blue}],axis.odds,axis.monthly,'%','Closing odds before the result'));
+  attach('relative',host=>lines(host,[{data:data.relative,name:'Gap',col:blue}],axis.relative,axis.monthly,'pts','Cumulative gap through November 3'));
+  attach('pause',host=>lines(host,[{data:data.pause,name:'Pause by this date',col:blue}],[0,25,50,75,100],data.pause.map(p=>p[0]),'%','Odds of a governor\'s pause by each deadline'));
+  attach('postgap',postBars);
+  function dateLabels(series){
+    const keys=series.map(p=>p[0]).sort();
+    const a=Date.parse(keys[0]),b=Date.parse(keys.at(-1));
+    return Array.from({length:4},(_,i)=>new Date(a+(b-a)*i/3).toISOString().slice(0,10));
+  }
+  attach('law',host=>{
+    if(!data.law.length||!data.law[0].data.length)return;
+    const s=data.law.map((d,i)=>({...d,col:i?hot:blue}));
+    const max=Math.min(100,Math.ceil(Math.max(25,...s.flatMap(d=>d.data.map(p=>p[1])))/20)*20);
+    lines(host,s,Array.from({length:5},(_,i)=>i*max/4),dateLabels(s.flatMap(d=>d.data)),'%','Texas law odds by deadline');
+  });
+  attach('after',host=>{
+    const v=data.after.map(p=>p[1]),min=Math.min(0,Math.floor(Math.min(...v)/5)*5),max=Math.max(5,Math.ceil(Math.max(...v)/5)*5);
+    lines(host,[{data:data.after,name:'Gap',col:blue}],Array.from({length:1+(max-min)/5},(_,i)=>min+i*5),dateLabels(data.after),'pts','Relative performance from the November 4 close');
+  });
+  function redraw(){
+    plotters.forEach((fn,host)=>{if(host.clientWidth>80)fn(host)});
+  }
+  el('switch').onclick=()=>{
+    const toTable=el('history').hidden;
+    el('history').hidden=!toTable;el('gap').hidden=toTable;
+    el('switch').setAttribute('aria-expanded',String(toTable));
+    el('switch').querySelector('span').textContent=toTable?'Chart':'Table';
+    el('switch').querySelector('svg').style.display=toTable?'none':'';
+    if(toTable){el('reset').click();el('history').scrollTop=0}
+    else redraw();
+  };
+  const nav=document.querySelectorAll('nav a');
+  const panels=[...document.querySelectorAll('.page')];
+  function route(){
+    const hash=location.hash.slice(1);
+    const current=panels.find(s=>s.id===hash)||panels[0];
+    panels.forEach(s=>s.classList.toggle('active',s===current));
+    nav.forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.body.classList.add('scripted');
+    window.scrollTo(0,0);redraw();
+  }
+  el('top').onclick=e=>{e.preventDefault();window.scrollTo(0,0);document.querySelector('.signature').focus({preventScroll:true})};
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();el('content').tabIndex=-1;el('content').focus()};
+  window.addEventListener('hashchange',route);
+  window.addEventListener('resize',redraw);
+  window.addEventListener('beforeprint',redraw);
+  window.addEventListener('afterprint',redraw);
+  route();
+})();
 </script>
 </body>
 </html>
