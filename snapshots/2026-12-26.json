@@ -1,0 +1,14 @@
+{
+ "pulled": "2026-12-26 19:11 ET",
+ "prices_through": "2026-12-24",
+ "odds": {
+  "tx_pause_feb": 55.5,
+  "tx_pause_apr": 69.0,
+  "tx_pause_jul": 77.5,
+  "tx_law_jun": 9.0,
+  "tx_law_dec": 18.5,
+  "any_state_jul": 99.0
+ },
+ "texas_since_election": -17.22,
+ "comparison_since_election": -28.89
+}

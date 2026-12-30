@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+_old/
+first_pull/
+.DS_Store
+_share/

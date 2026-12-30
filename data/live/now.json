@@ -1,0 +1,51 @@
+{
+ "pulled_at_utc": "2026-12-27 00:11",
+ "markets": {
+  "tx_pause_feb": {
+   "last": "0.4700",
+   "bid": "0.5500",
+   "ask": "0.5600",
+   "volume": "5.86",
+   "volume_24h": "0.00",
+   "open_interest": "5.86",
+   "status": "active",
+   "close_time": "2027-02-01T04:59:00Z"
+  },
+  "tx_pause_apr": {
+   "last": "0.6800",
+   "bid": "0.6800",
+   "ask": "0.7000",
+   "volume": "14.97",
+   "volume_24h": "0.00",
+   "open_interest": "14.00",
+   "status": "active",
+   "close_time": "2027-04-01T03:59:00Z"
+  },
+  "tx_pause_jul": {
+   "last": "0.0000",
+   "bid": "0.7700",
+   "ask": "0.7800",
+   "volume": "0.00",
+   "volume_24h": "0.00",
+   "open_interest": "0.00",
+   "status": "active",
+   "close_time": "2027-07-01T03:59:00Z"
+  },
+  "tx_law_jun": {
+   "last": 0.09
+  },
+  "tx_law_dec": {
+   "last": 0.185
+  },
+  "any_state_jul": {
+   "last": "0.9900",
+   "bid": "0.0000",
+   "ask": "1.0000",
+   "volume": "3202.96",
+   "volume_24h": "0.00",
+   "open_interest": "1502.00",
+   "status": "finalized",
+   "close_time": "2026-12-24T05:18:21Z"
+  }
+ }
+}

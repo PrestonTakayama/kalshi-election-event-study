@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalshi Election Event Study</title>
+<style>
+  :root { --ink:#191919; --note:#555; --line:#e6e6e6; --accent:#f47230; --blue:#257de0; --todo:#fff6e5; }
+  * { box-sizing:border-box; }
+  @media (min-width:900px) { html { zoom:1.2; } }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px) 72px; }
+  h1 { font-size:44px; line-height:1.15; margin:40px 0 12px; }
+  h2 { font-size:30px; line-height:1.15; margin:56px 0 16px; }
+  h3 { font-size:21px; margin:32px 0 8px; }
+  p { margin:0 0 14px; }
+  .byline { color:var(--note); font-size:15px; margin-bottom:28px; }
+  table.facts { margin:26px 0 6px; font-size:16px; border-top:1px solid var(--ink); }
+  table.facts td { padding:9px 10px 9px 0; }
+  table.facts td.when { color:var(--note); white-space:nowrap; width:110px; }
+  table.facts td.num { font-size:17px; padding-right:0; }
+  table.facts tr.sum td { border-bottom:1px solid var(--ink); font-weight:600; }
+  figure { margin:24px 0 36px; }
+  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--note); font-size:14.5px; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:16px; margin:10px 0 18px; }
+  th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:14px; color:var(--note); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .todo { background:var(--todo); border:1.5px dashed #d99a1c; border-radius:6px; padding:14px 16px; margin:12px 0 18px; font-size:15.5px; }
+  .todo b { display:block; margin-bottom:4px; }
+  footer { margin-top:64px; padding-top:18px; border-top:1px solid var(--line); color:var(--note); font-size:14px; }
+  a { color:var(--blue); }
+  @media (max-width:640px) { h1 { font-size:28px; } table.facts td.when { width:auto; } }
+  nav { display:flex; gap:26px; border-bottom:1px solid var(--ink); margin:26px 0 34px; flex-wrap:wrap; }
+  nav a { color:var(--note); text-decoration:none; padding:14px 0; font-size:17px; font-weight:600; border-bottom:3px solid transparent; margin-bottom:-2px; }
+  nav a.on { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; padding:20px 0; border-bottom:1px solid #c9ccd3; }
+  .top .name { font-size:19px; font-weight:650; }
+  .top a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--blue); border-radius:6px; color:var(--blue); font-weight:600; font-size:15px; text-decoration:none; }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px 56px; align-items:start; }
+  .two figure, .figs figure { margin:0; }
+  .two table { margin-top:0; }
+  .figs { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; align-items:start; margin:20px 0 8px; }
+  .figs figure:first-child { grid-row:span 2; }
+  @media (max-width:900px) { .two, .figs { grid-template-columns:minmax(0,1fr); } .figs figure:first-child { grid-row:auto; } h1 { font-size:32px; } h2 { font-size:24px; } }
+  section { display:none; } section.on { display:block; }
+  h2.first { margin-top:0; }
+  tr.grp td { font-weight:600; padding-top:18px; border-bottom:1px solid var(--ink); }
+  .updated { color:var(--note); font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="top"><div class="name">Preston Takayama</div><a href="https://github.com/PrestonTakayama/kalshi-election-event-study">Code on GitHub</a></div>
+
+<h1>Kalshi Election Event Study</h1>
+<div class="byline"><span class="updated">{{UPDATED}}</span></div>
+
+<p>Did Texas data center stocks start falling behind their peers as Gina Hinojosa’s odds of winning the Texas governor’s race rose, or only after she won? Kalshi put her odds at 39% at the November 3 close, and the Texas stocks fell 9.6 percentage points more than their peers on November 4.</p>
+
+<nav>
+  <a href="#election">Election study</a>
+  <a href="#live">Latest snapshot</a>
+  <a href="#changed">What changed</a>
+  <a href="#method">Method and limits</a>
+</nav>
+
+<section id="election">
+{{CASE_STUDY}}
+</section>
+
+<section id="live">
+<h2 class="first">Where the odds are now</h2>
+<p>For the Kalshi rows, the odds shown are the midpoint between the best price to buy and the best price to sell. Where almost nothing has traded, those odds are only a quote, and the row is marked. The Polymarket rows show the last traded price.</p>
+<table>
+  <tr><th>Market</th><th class="num">Buy quote</th><th class="num">Sell quote</th><th class="num">Odds shown</th><th class="num">Contracts traded</th><th class="num">Still held</th><th></th></tr>
+{{LIVE_ROWS}}</table>
+<p class="updated">The governor's pause market is on Kalshi and counts an order from the governor. The law market is on Polymarket and only counts a law passed by the legislature. Quotes and trade counts for the Polymarket rows are not pulled.</p>
+<figure><img src="charts/live_odds.png" alt="Odds over time for the markets with enough history to chart">
+</figure>
+
+<h2>What the stocks have done since the election</h2>
+<p>Since the November 4 close, the Texas group is {{TEXAS_TOTAL}} and its peers are {{COMP_TOTAL}}. That puts the Texas group {{RUNNING}}.</p>
+<figure><img src="charts/live_stocks.png" alt="Texas group against its peers since the election">
+</figure>
+
+</section>
+
+<section id="changed">
+<h2 class="first">Odds, this week against last week</h2>
+<p>A market is marked as a big move when its odds change {{BIG_ODDS_MOVE}} points or more in a week.</p>
+<table>
+  <tr><th>Market</th><th class="num">A week ago</th><th class="num">Now</th><th class="num">Change</th><th></th></tr>
+{{CHANGE_ROWS}}</table>
+
+<h2>Markets that have closed</h2>
+<table>
+{{RESOLVED_ROWS}}</table>
+
+<h2>Days the two groups split apart</h2>
+<p>{{BIG_COUNT}} of the {{DAYS}} trading days since the election had a gap larger than {{TYPICAL}} points, which is twice the usual size before the election.</p>
+<table>
+  <tr><th>Day</th><th class="num">Texas group</th><th class="num">Peers</th><th class="num">Gap</th></tr>
+{{BIG_ROWS}}</table>
+</section>
+
+
+<section id="method">
+{{METHOD}}
+</section>
+
+</main>
+<script>
+  function show() {
+    var id = (location.hash || "#election").slice(1);
+    if (!document.getElementById(id)) id = "election";
+    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+    document.querySelectorAll("nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

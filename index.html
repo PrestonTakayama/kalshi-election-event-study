@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalshi Election Event Study</title>
+<style>
+  :root { --ink:#191919; --note:#555; --line:#e6e6e6; --accent:#f47230; --blue:#257de0; --todo:#fff6e5; }
+  * { box-sizing:border-box; }
+  @media (min-width:900px) { html { zoom:1.2; } }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px) 72px; }
+  h1 { font-size:44px; line-height:1.15; margin:40px 0 12px; }
+  h2 { font-size:30px; line-height:1.15; margin:56px 0 16px; }
+  h3 { font-size:21px; margin:32px 0 8px; }
+  p { margin:0 0 14px; }
+  .byline { color:var(--note); font-size:15px; margin-bottom:28px; }
+  table.facts { margin:26px 0 6px; font-size:16px; border-top:1px solid var(--ink); }
+  table.facts td { padding:9px 10px 9px 0; }
+  table.facts td.when { color:var(--note); white-space:nowrap; width:110px; }
+  table.facts td.num { font-size:17px; padding-right:0; }
+  table.facts tr.sum td { border-bottom:1px solid var(--ink); font-weight:600; }
+  figure { margin:24px 0 36px; }
+  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:6px; }
+  figcaption { color:var(--note); font-size:14.5px; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:16px; margin:10px 0 18px; }
+  th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:14px; color:var(--note); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .todo { background:var(--todo); border:1.5px dashed #d99a1c; border-radius:6px; padding:14px 16px; margin:12px 0 18px; font-size:15.5px; }
+  .todo b { display:block; margin-bottom:4px; }
+  footer { margin-top:64px; padding-top:18px; border-top:1px solid var(--line); color:var(--note); font-size:14px; }
+  a { color:var(--blue); }
+  @media (max-width:640px) { h1 { font-size:28px; } table.facts td.when { width:auto; } }
+  nav { display:flex; gap:26px; border-bottom:1px solid var(--ink); margin:26px 0 34px; flex-wrap:wrap; }
+  nav a { color:var(--note); text-decoration:none; padding:14px 0; font-size:17px; font-weight:600; border-bottom:3px solid transparent; margin-bottom:-2px; }
+  nav a.on { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; padding:20px 0; border-bottom:1px solid #c9ccd3; }
+  .top .name { font-size:19px; font-weight:650; }
+  .top a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--blue); border-radius:6px; color:var(--blue); font-weight:600; font-size:15px; text-decoration:none; }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px 56px; align-items:start; }
+  .two figure, .figs figure { margin:0; }
+  .two table { margin-top:0; }
+  .figs { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; align-items:start; margin:20px 0 8px; }
+  .figs figure:first-child { grid-row:span 2; }
+  @media (max-width:900px) { .two, .figs { grid-template-columns:minmax(0,1fr); } .figs figure:first-child { grid-row:auto; } h1 { font-size:32px; } h2 { font-size:24px; } }
+  section { display:none; } section.on { display:block; }
+  h2.first { margin-top:0; }
+  tr.grp td { font-weight:600; padding-top:18px; border-bottom:1px solid var(--ink); }
+  .updated { color:var(--note); font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="top"><div class="name">Preston Takayama</div><a href="https://github.com/PrestonTakayama/kalshi-election-event-study">Code on GitHub</a></div>
+
+<h1>Kalshi Election Event Study</h1>
+<div class="byline"><span class="updated">Odds pulled Dec 26, 2026. Stock prices through Dec 24, 2026.</span></div>
+
+<p>Did Texas data center stocks start falling behind their peers as Gina Hinojosa’s odds of winning the Texas governor’s race rose, or only after she won? Kalshi put her odds at 39% at the November 3 close, and the Texas stocks fell 9.6 percentage points more than their peers on November 4.</p>
+
+<nav>
+  <a href="#election">Election study</a>
+  <a href="#live">Latest snapshot</a>
+  <a href="#changed">What changed</a>
+  <a href="#method">Method and limits</a>
+</nav>
+
+<section id="election">
+<table class="facts">
+  <tr><td class="when">Nov 3, 4pm</td><td>Kalshi odds of a Hinojosa win at the stock close</td><td class="num">39%</td></tr>
+  <tr><td class="when">Nov 4</td><td>Texas group, the day after she won</td><td class="num">&minus;15.0%</td></tr>
+  <tr><td class="when">Nov 4</td><td>Peers, same day</td><td class="num">&minus;5.4%</td></tr>
+  <tr class="sum"><td class="when"></td><td>Gap between the two groups, the largest of any day since late July</td><td class="num">9.6 points</td></tr>
+</table>
+
+<h2>The question</h2>
+<p>This project was inspired by a trader I talked to, who suggested comparing prediction market odds with stock prices. I chose the Texas governor’s race because Hinojosa had <a href="https://ginafortexas.com/priority/data-centers/">called for an immediate moratorium on new data centers</a> until the legislature could act. A win could delay projects across the state.</p>
+<p>I compared five companies with large data center projects in Texas to two similar companies whose projects were mostly outside Texas. I wanted to see if investors were pricing in the risk of delays as her odds on Kalshi rose from 18% on July 31 to 39% on November 3.</p>
+
+<h2>What happened</h2>
+
+<figure>
+  <img src="charts/1_odds_vs_stocks.png" alt="Kalshi odds of a Hinojosa win from August to November, and the Texas group's running performance against its peers">
+  <figcaption>Hinojosa's odds on Kalshi, and the Texas group's running return against its peers, July 31 to November 3.</figcaption>
+</figure>
+
+<figure>
+  <img src="charts/2_election_night.png" alt="Kalshi odds by hour on election night">
+  <figcaption>The stock market closed with the odds at 39%. By 9pm Eastern they were at 89%.</figcaption>
+</figure>
+
+<figure>
+  <img src="charts/3_nov4_vs_other_days.png" alt="Daily gap between the Texas group and its peers, with November 4 highlighted">
+  <figcaption>The daily gap between the Texas group and its peers. November 4 is shown against the 70 trading days before it.</figcaption>
+</figure>
+
+<h2>What I found</h2>
+<p>On November 4, the Texas stocks fell 15.0% on average and their peers fell 5.4%, a gap of 9.6 percentage points. That was the largest gap in either direction over the 71 trading days I looked at. The next largest was 5.3 points on September 17.</p>
+<p>On November 3, all 11 stocks rose, and the Texas group beat its peers by 1.7 points. The next day, all five Texas stocks fell more than either peer.</p>
+<p>Before the election, the two groups had similar returns. From July 31 to November 3, the Texas group fell 37.8% and its peers fell 39.9%. Across 58 trading days, I found no clear link between daily changes in Hinojosa’s odds and the gap in returns. The estimated slope was −0.03 with a standard error of 0.09.</p>
+
+</section>
+
+<section id="live">
+<h2 class="first">Where the odds are now</h2>
+<p>For the Kalshi rows, the odds shown are the midpoint between the best price to buy and the best price to sell. Where almost nothing has traded, those odds are only a quote, and the row is marked. The Polymarket rows show the last traded price.</p>
+<table>
+  <tr><th>Market</th><th class="num">Buy quote</th><th class="num">Sell quote</th><th class="num">Odds shown</th><th class="num">Contracts traded</th><th class="num">Still held</th><th></th></tr>
+<tr class="grp"><td colspan="7">Texas, governor's pause</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">55%</td><td class="num">56%</td><td class="num">55.5%</td><td class="num">6</td><td class="num">6</td><td>Thin, quote only</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">68%</td><td class="num">70%</td><td class="num">69.0%</td><td class="num">15</td><td class="num">14</td><td>Thin, quote only</td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">77%</td><td class="num">78%</td><td class="num">77.5%</td><td class="num">0</td><td class="num">0</td><td>Thin, quote only</td></tr>
+<tr class="grp"><td colspan="7">Texas, a law</td></tr>
+<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">9.0%</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td></td></tr>
+<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">18.5%</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td></td></tr>
+</table>
+<p class="updated">The governor's pause market is on Kalshi and counts an order from the governor. The law market is on Polymarket and only counts a law passed by the legislature. Quotes and trade counts for the Polymarket rows are not pulled.</p>
+<figure><img src="charts/live_odds.png" alt="Odds over time for the markets with enough history to chart">
+</figure>
+
+<h2>What the stocks have done since the election</h2>
+<p>Since the November 4 close, the Texas group is down 17.2% and its peers are down 28.9%. That puts the Texas group 11.7 points ahead.</p>
+<figure><img src="charts/live_stocks.png" alt="Texas group against its peers since the election">
+</figure>
+
+</section>
+
+<section id="changed">
+<h2 class="first">Odds, this week against last week</h2>
+<p>A market is marked as a big move when its odds change 10 points or more in a week.</p>
+<table>
+  <tr><th>Market</th><th class="num">A week ago</th><th class="num">Now</th><th class="num">Change</th><th></th></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Feb 1, 2027</td><td class="num">new</td><td class="num">55.5%</td><td class="num">new</td><td></td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Apr 1, 2027</td><td class="num">new</td><td class="num">69.0%</td><td class="num">new</td><td></td></tr>
+<tr><td>Hinojosa pauses Texas data center permits before Jul 1, 2027</td><td class="num">new</td><td class="num">77.5%</td><td class="num">new</td><td></td></tr>
+<tr><td>Texas enacts a data center moratorium law by Jun 30, 2027</td><td class="num">10.0%</td><td class="num">9.0%</td><td class="num">&minus;1.0 pts</td><td></td></tr>
+<tr><td>Texas enacts a data center moratorium law by Dec 31, 2027</td><td class="num">21.5%</td><td class="num">18.5%</td><td class="num">&minus;3.0 pts</td><td></td></tr>
+</table>
+
+<h2>Markets that have closed</h2>
+<table>
+<tr><td>Any state enacts a data center moratorium law before Jul 1, 2027</td><td>Closed Dec 24 at 99%. New York's governor signed a data center moratorium bill late on Dec 23, 2026.</td></tr>
+</table>
+
+<h2>Days the two groups split apart</h2>
+<p>7 of the 35 trading days since the election had a gap larger than 3.9 points, which is twice the usual size before the election.</p>
+<table>
+  <tr><th>Day</th><th class="num">Texas group</th><th class="num">Peers</th><th class="num">Gap</th></tr>
+<tr><td>Nov 5</td><td class="num">&minus;13.2%</td><td class="num">&minus;18.1%</td><td class="num">+4.9 pts</td></tr>
+<tr><td>Nov 23</td><td class="num">+14.4%</td><td class="num">+18.3%</td><td class="num">&minus;3.9 pts</td></tr>
+<tr><td>Dec 1</td><td class="num">+5.9%</td><td class="num">+10.7%</td><td class="num">&minus;4.7 pts</td></tr>
+<tr><td>Dec 9</td><td class="num">+10.0%</td><td class="num">+4.3%</td><td class="num">+5.7 pts</td></tr>
+<tr><td>Dec 10</td><td class="num">&minus;4.8%</td><td class="num">&minus;8.9%</td><td class="num">+4.1 pts</td></tr>
+<tr><td>Dec 15</td><td class="num">+0.6%</td><td class="num">+6.4%</td><td class="num">&minus;5.9 pts</td></tr>
+<tr><td>Dec 17</td><td class="num">+10.7%</td><td class="num">+4.8%</td><td class="num">+5.9 pts</td></tr>
+</table>
+</section>
+
+
+<section id="method">
+<h2 class="first">How I did it</h2>
+<h3>Data</h3>
+<ul>
+  <li>Kalshi hourly prices for the Texas governor market, July 31 to November 4, 2026.</li>
+  <li>Daily closing prices for each stock from Yahoo Finance.</li>
+  <li>Odds are read at 4pm Eastern each day, so they line up with the stock close.</li>
+</ul>
+
+<h3>The two groups</h3>
+<p>The gap is the average daily move of the Texas group minus the average daily move of its peers. A group's move over a longer stretch is the average of each stock's own move over that stretch.</p>
+<p>The groups were set on December 17, 2026, after the election result was known. The rule for leaving a stock out was written down before the November 4 numbers were run.</p>
+<table>
+  <tr><th>Group</th><th>Company</th><th class="num">Nov 4 move</th></tr>
+  <tr><td>Texas</td><td>Cipher Digital (CIFR)</td><td class="num">&minus;20.0%</td></tr>
+  <tr><td>Texas</td><td>Galaxy Digital (GLXY)</td><td class="num">&minus;17.0%</td></tr>
+  <tr><td>Texas</td><td>CleanSpark (CLSK)</td><td class="num">&minus;16.6%</td></tr>
+  <tr><td>Texas</td><td>IREN (IREN)</td><td class="num">&minus;11.2%</td></tr>
+  <tr><td>Texas</td><td>Core Scientific (CORZ)</td><td class="num">&minus;10.4%</td></tr>
+  <tr><td>Peer</td><td>Applied Digital (APLD)</td><td class="num">&minus;6.7%</td></tr>
+  <tr><td>Peer</td><td>Keel Infrastructure (KEEL)</td><td class="num">&minus;4.1%</td></tr>
+</table>
+
+<h3>Stocks left out, and why</h3>
+<p>The rule was set before running the numbers. A stock is out if the company released earnings or a major announcement between the November 3 close and the November 4 close.</p>
+<table>
+  <tr><th>Company</th><th>Reason</th><th class="num">Nov 4 move</th></tr>
+  <tr><td>Riot Platforms (RIOT)</td><td>Reported earnings and a $28 billion lease at 7:30am on Nov 4</td><td class="num">+9.6%</td></tr>
+  <tr><td>Hut 8 (HUT)</td><td>Reported earnings at 6:30am on Nov 4</td><td class="num">&minus;23.2%</td></tr>
+  <tr><td>TeraWulf (WULF)</td><td>Announced a Google credit backstop at 8:15am on Nov 4</td><td class="num">&minus;6.6%</td></tr>
+  <tr><td>MARA Holdings (MARA)</td><td>Most of the land for its Texas project was still under contract</td><td class="num">&minus;4.1%</td></tr>
+  <tr><td>WhiteFiber (WYFI)</td><td>Considered as a peer. Press release at 4:30pm on Nov 3</td><td class="num">not pulled</td></tr>
+</table>
+
+<h3>Checks</h3>
+<p>The November 4 gap under different choices of stocks.</p>
+<table>
+  <tr><th>Version</th><th class="num">Texas group behind by</th></tr>
+  <tr><td>As published</td><td class="num">9.6 points</td></tr>
+  <tr><td>TeraWulf added to the peers</td><td class="num">9.2 points</td></tr>
+  <tr><td>Cipher removed from the Texas group</td><td class="num">8.4 points</td></tr>
+  <tr><td>MARA added to the Texas group</td><td class="num">7.8 points</td></tr>
+  <tr><td>Riot added to the Texas group</td><td class="num">5.5 points</td></tr>
+  <tr><td>Texas group against the Nasdaq 100 fund (QQQ)</td><td class="num">16.0 points</td></tr>
+</table>
+<ul>
+  <li>Against its peers, November 4 is the largest gap in either direction. Against QQQ it is the largest drop, but July 30 was a larger move the other way, with the Texas group 20.3 points ahead.</li>
+  <li>Before the election, daily changes in the odds showed no clear link to the gap. Across 58 days, with each company's own earnings days removed, the estimate was &minus;0.03 points for each point of odds, with a standard error of 0.09.</li>
+</ul>
+
+<h2>What this doesn't show</h2>
+<p>I picked the stocks on December 17, after the election. I excluded companies that reported earnings or made major announcements between the November 3 and November 4 closes.</p>
+<p>I left MARA out because most of the land for its Texas project was still under contract. Adding MARA to the Texas group narrowed the gap to 7.8 points. When I left out one of the original seven stocks at a time, the gap ranged from 8.3 to 10.9 points.</p>
+<p>With one election and five stocks against two, I can’t say how much of the gap came from the election. The November 4 drop doesn’t prove investors got the odds wrong, either. Even if 39% was a fair estimate, investors still had reason to react when the less likely outcome happened.</p>
+<p>From the November 4 close through December 24, the Texas group beat its peers by 11.7 points. Without Cipher, that lead was 5.9 points. I don’t know why the gap reversed.</p>
+<p>Her odds moved by one percentage point or less on 30 of the 58 days I tested, so I can’t rule out a small link before the election.</p>
+
+</section>
+
+</main>
+<script>
+  function show() {
+    var id = (location.hash || "#election").slice(1);
+    if (!document.getElementById(id)) id = "election";
+    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+    document.querySelectorAll("nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

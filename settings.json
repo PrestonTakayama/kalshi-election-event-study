@@ -1,0 +1,81 @@
+{
+  "texas_group": [
+    "CIFR",
+    "GLXY",
+    "IREN",
+    "CORZ",
+    "CLSK"
+  ],
+  "comparison_group": [
+    "APLD",
+    "KEEL"
+  ],
+  "broad_comparison": "QQQ",
+  "excluded": {
+    "RIOT": "Q3 earnings and a $28B Corsicana lease, Nov 4 7:30am ET",
+    "HUT": "Q3 earnings, Nov 4 6:30am ET",
+    "WULF": "Google credit backstop announcement, Nov 4 8:15am ET",
+    "MARA": "Most of the land for its Texas project was still under contract"
+  },
+  "prices_start": "2026-07-27",
+  "election": {
+    "kalshi_series": "GOVPARTYTX",
+    "kalshi_market": "GOVPARTYTX-26-D",
+    "reaction_day": "2026-11-04"
+  },
+  "live_markets": [
+    {
+      "id": "tx_pause_feb",
+      "source": "kalshi",
+      "series": "KXTXDCPAUSE",
+      "ticker": "KXTXDCPAUSE-28-27FEB01",
+      "group": "Texas, governor's pause",
+      "label": "Hinojosa pauses Texas data center permits before Feb 1, 2027",
+      "short": "pause by Feb 1"
+    },
+    {
+      "id": "tx_pause_apr",
+      "source": "kalshi",
+      "series": "KXTXDCPAUSE",
+      "ticker": "KXTXDCPAUSE-28-27APR01",
+      "group": "Texas, governor's pause",
+      "label": "Hinojosa pauses Texas data center permits before Apr 1, 2027",
+      "short": "pause by Apr 1"
+    },
+    {
+      "id": "tx_pause_jul",
+      "source": "kalshi",
+      "series": "KXTXDCPAUSE",
+      "ticker": "KXTXDCPAUSE-28-27JUL01",
+      "group": "Texas, governor's pause",
+      "label": "Hinojosa pauses Texas data center permits before Jul 1, 2027",
+      "short": "pause by Jul 1"
+    },
+    {
+      "id": "tx_law_jun",
+      "source": "polymarket",
+      "token": "73886725936543336197802060634252152558751132251354428636963017872004133849072",
+      "group": "Texas, a law",
+      "label": "Texas enacts a data center moratorium law by Jun 30, 2027",
+      "short": "law by Jun 30"
+    },
+    {
+      "id": "tx_law_dec",
+      "source": "polymarket",
+      "token": "22007935324383614741304787778360750052563990755989237617249489952581834753660",
+      "group": "Texas, a law",
+      "label": "Texas enacts a data center moratorium law by Dec 31, 2027",
+      "short": "law by end of 2027"
+    },
+    {
+      "id": "any_state_jul",
+      "source": "kalshi",
+      "series": "KXDCMORATORIUMLAW",
+      "ticker": "KXDCMORATORIUMLAW-27JAN01-27JUL01",
+      "group": "Any state, a law",
+      "label": "Any state enacts a data center moratorium law before Jul 1, 2027",
+      "short": "any state by Jul 1",
+      "note": "New York's governor signed a data center moratorium bill late on Dec 23, 2026."
+    }
+  ]
+}
