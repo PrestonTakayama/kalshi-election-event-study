@@ -1,9 +1,9 @@
-OK   Stocks: 107 days x 12 tickers, through 2026-12-24
-OK   tx_pause_feb: 4 rows
-OK   tx_pause_apr: 4 rows
-OK   tx_pause_jul: 4 rows
-OK   tx_law_jun: 159 rows
-OK   tx_law_dec: 166 rows
+OK   Stocks: 111 days x 12 tickers, through 2026-12-31
+OK   tx_pause_feb: 10 rows
+OK   tx_pause_apr: 10 rows
+OK   tx_pause_jul: 10 rows
+OK   tx_law_jun: 169 rows
+OK   tx_law_dec: 168 rows
 OK   any_state_jul: 70 rows
 OK   kalshi_hinojosa_daily_raw.csv: already saved, skipped
 OK   kalshi_hinojosa_hourly_raw.csv: already saved, skipped

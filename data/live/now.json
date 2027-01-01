@@ -1,20 +1,20 @@
 {
- "pulled_at_utc": "2026-12-27 00:11",
+ "pulled_at_utc": "2027-01-01 22:01",
  "markets": {
   "tx_pause_feb": {
-   "last": "0.4700",
-   "bid": "0.5500",
+   "last": "0.5600",
+   "bid": "0.4900",
    "ask": "0.5600",
-   "volume": "5.86",
-   "volume_24h": "0.00",
-   "open_interest": "5.86",
+   "volume": "2392.51",
+   "volume_24h": "5.19",
+   "open_interest": "2009.86",
    "status": "active",
    "close_time": "2027-02-01T04:59:00Z"
   },
   "tx_pause_apr": {
    "last": "0.6800",
-   "bid": "0.6800",
-   "ask": "0.7000",
+   "bid": "0.6500",
+   "ask": "0.7200",
    "volume": "14.97",
    "volume_24h": "0.00",
    "open_interest": "14.00",
@@ -23,8 +23,8 @@
   },
   "tx_pause_jul": {
    "last": "0.0000",
-   "bid": "0.7700",
-   "ask": "0.7800",
+   "bid": "0.7200",
+   "ask": "0.7900",
    "volume": "0.00",
    "volume_24h": "0.00",
    "open_interest": "0.00",
@@ -32,10 +32,10 @@
    "close_time": "2027-07-01T03:59:00Z"
   },
   "tx_law_jun": {
-   "last": 0.09
+   "last": 0.075
   },
   "tx_law_dec": {
-   "last": 0.185
+   "last": 0.18
   },
   "any_state_jul": {
    "last": "0.9900",
